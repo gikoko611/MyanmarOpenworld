@@ -14,7 +14,7 @@ var _queue: Array = []
 var _center_key: Vector2i = Vector2i(9999, 9999)
 var _terrain_material: StandardMaterial3D
 var _tree_material: StandardMaterial3D
-var _tree_mesh: ConeMesh
+var _tree_mesh: CylinderMesh
 
 
 func _ready() -> void:
@@ -30,7 +30,7 @@ func _ready() -> void:
 	_tree_material.roughness = 1.0
 	_tree_material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 
-	_tree_mesh = ConeMesh.new()
+	_tree_mesh = CylinderMesh.new()
 	_tree_mesh.top_radius = 0.0
 	_tree_mesh.bottom_radius = 1.35
 	_tree_mesh.height = 3.6

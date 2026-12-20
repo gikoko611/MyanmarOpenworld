@@ -80,7 +80,7 @@ func _scan_scripts(dir_path: String) -> void:
 		elif fname.ends_with(".gd"):
 			var full_path: String = dir_path.path_join(fname)
 			var res: Variant = load(full_path)
-			check(res != null, "GDScript loads cleanly: " + full_path)
+			check(res != null and res.can_instantiate(), "GDScript loads cleanly: " + full_path)
 		fname = dir.get_next()
 	dir.list_dir_end()
 
@@ -213,8 +213,9 @@ func test_building() -> void:
 	check(BuildingSystem.place("campfire_kit", Vector3(-20, 0, 20), 0.0), "Place campfire on village ground")
 	check(GameState.buildings.size() == 1, "Building persisted in state")
 	check(not GameState.inventory.has_item("campfire_kit", 1), "Placed building consumed from inventory")
-	var water_pos: Vector3 = Vector3(-59, 0, 8)
-	check(WorldInfo.is_water(water_pos.x, water_pos.z), "River test point is water")
+	var water_pos: Vector3 = Vector3(-320, 0, 170)
+	check(WorldInfo.is_water(water_pos.x, water_pos.z), "Lake test point is water")
+	check(WorldInfo.is_water(-59, 8), "River boat spawn point is water")
 	check(not bool(BuildingSystem.can_place("chest", water_pos).get("ok", false)), "Cannot build on water")
 	check(not bool(BuildingSystem.can_place("campfire_kit", Vector3(-20, 0, 20)).get("ok", false)), "Cannot build on another structure")
 	GameState.add_item("chest", 1)

@@ -51,7 +51,7 @@ func configure(new_seed: int) -> void:
 func get_height(x: float, z: float) -> float:
 	var total_w: float = 0.0
 	var elevation: float = 0.0
-	var amplitude: float = 1.0
+	var amplitude: float = 0.0
 	var river_factor: float = 0.0
 
 	for reg in _region_list:
@@ -78,7 +78,7 @@ func get_height(x: float, z: float) -> float:
 
 	var base: float = _noise_big.get_noise_2d(x, z)
 	var detail: float = _noise_detail.get_noise_2d(x, z)
-	var h: float = elevation + base * amplitude + detail * 0.35
+	var h: float = elevation + base * (0.7 + amplitude * 0.6) + detail * 0.35
 
 	# River channel winding through Green Valley down to the south-east.
 	var river_center: float = -62.0 + sin(z * 0.018) * 22.0 + sin(z * 0.05) * 5.0

@@ -11,22 +11,45 @@ runs:
   using: composite
   steps:
     - name: Set up JDK 17
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         distribution: temurin
         java-version: "17"
 
-    - name: Set up Android SDK command-line tools
-      uses: android-actions/setup-android@v3
+    - name: Cache Android SDK
+      id: cache-android-sdk
+      uses: actions/cache@v4
+      with:
+        path: ~/android-sdk
+        key: android-sdk-platform34-buildtools34.0.0-cmdline11076708-v1
 
-    - name: Install Android SDK packages
+    - name: Install Android SDK command-line tools and packages
       shell: bash
       run: |
         set -euo pipefail
-        yes | sdkmanager --licenses >/dev/null 2>&1 || true
-        sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-        echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" >> "$GITHUB_ENV"
-        echo "ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" >> "$GITHUB_ENV"
+        ANDROID_SDK_ROOT="$HOME/android-sdk"
+        CMDLINE_VERSION="11076708"
+        if [ ! -x "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+          rm -rf /tmp/android_cmdline_tools /tmp/android_cmdline.zip
+          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools" /tmp/android_cmdline_tools
+          curl -fL --retry 3 --retry-delay 3 -o /tmp/android_cmdline.zip \
+            "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_VERSION}_latest.zip"
+          unzip -q -o /tmp/android_cmdline.zip -d /tmp/android_cmdline_tools
+          mv /tmp/android_cmdline_tools/cmdline-tools "$ANDROID_SDK_ROOT/cmdline-tools/latest"
+        fi
+        SDKMGR="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$SDKMGR" --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null 2>&1 || true
+        if [ ! -d "$ANDROID_SDK_ROOT/platforms/android-34" ] || [ ! -d "$ANDROID_SDK_ROOT/build-tools/34.0.0" ]; then
+          "$SDKMGR" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        fi
+        echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+        echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+        echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+        echo "$ANDROID_SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+        echo "Android SDK ready at $ANDROID_SDK_ROOT"
+        ls "$ANDROID_SDK_ROOT"
+        ls "$ANDROID_SDK_ROOT/build-tools" || true
+        ls "$ANDROID_SDK_ROOT/platforms" || true
 
     - name: Cache Godot editor and export templates
       id: cache-godot
