@@ -1,0 +1,175 @@
+name: Android Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+      publish_release:
+        description: "Publish a GitHub Release with the APK"
+        type: boolean
+        required: false
+        default: true
+      prerelease:
+        description: "Mark the GitHub Release as a pre-release"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.5.1"
+
+jobs:
+  release:
+    name: Build release APK and publish GitHub Release
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate game data
+        run: |
+          set -euo pipefail
+          mkdir -p build export
+          python3 tools/validate_data.py
+
+      - name: Setup Godot + Android SDK + JDK + export templates
+        uses: ./.github/actions/setup-godot-android
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+
+      - name: Import project resources
+        run: |
+          set -o pipefail
+          timeout 600 "$GODOT_BIN" --headless --path . --import 2>&1 | tee build/import.log
+
+      - name: Run automated gameplay tests
+        run: |
+          set -o pipefail
+          timeout 300 "$GODOT_BIN" --headless --path . res://tests/run_tests.tscn 2>&1 | tee build/tests.log
+
+      - name: Export release APK (signed when secrets exist, else debug preview)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          SIGNED_RELEASE="false"
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] && [ -n "${ANDROID_KEY_ALIAS:-}" ]; then
+            SIGNED_RELEASE="true"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$ANDROID_KEY_ALIAS"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            echo "Building signed release APK."
+            timeout 900 "$GODOT_BIN" --headless --path . --export-release "Android ARMv7" export/MyanmarOpenworld-Android-release.apk 2>&1 | tee build/export-release.log
+          else
+            echo "Release signing secrets are not configured. Building debug-signed preview APK instead."
+            echo "SIGNING_MODE=debug-preview" >> "$GITHUB_ENV"
+            timeout 900 "$GODOT_BIN" --headless --path . --export-debug "Android ARMv7" export/MyanmarOpenworld-Android-release-preview-debug.apk 2>&1 | tee build/export-release.log
+          fi
+          echo "SIGNED_RELEASE=$SIGNED_RELEASE" >> "$GITHUB_ENV"
+
+      - name: Validate release APK
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS_DIR="$(ls -d "${ANDROID_SDK_ROOT:-$ANDROID_HOME}"/build-tools/* | sort -V | tail -n 1)"
+          APK="$(ls -1 export/MyanmarOpenworld-Android-release*.apk | head -n 1)"
+          echo "Release APK: $APK"
+          test -f "$APK"
+          SIZE="$(stat -c%s "$APK")"
+          echo "Size: $SIZE bytes"
+          test "$SIZE" -gt 1000000
+          unzip -l "$APK" | grep -q "lib/armeabi-v7a/libgodot_android.so"
+          "$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" > build/release.badging.txt
+          grep -E "^(package:|sdkVersion:|targetSdkVersion:|native-code:)" build/release.badging.txt
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK" > build/release.signature.txt
+          grep -E "Verifies|Verified using" build/release.signature.txt
+
+      - name: Generate release report
+        if: always()
+        run: |
+          {
+            echo "# Android Release Report"
+            echo ""
+            echo "- Version: ${{ inputs.version }}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Signed release: ${SIGNED_RELEASE:-false}"
+            echo "- Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Godot: ${GODOT_VERSION}-stable"
+            echo ""
+            for f in export/*.apk; do
+              if [ -f "$f" ]; then
+                echo "- $(basename "$f"): $(stat -c%s "$f") bytes, sha256 $(sha256sum "$f" | cut -d' ' -f1)"
+              fi
+            done
+            if [ "${SIGNED_RELEASE:-false}" != "true" ]; then
+              echo ""
+              echo "> Note: release signing secrets were not configured, so this build is a debug-signed preview APK."
+            fi
+          } > build/release_report.md
+          cat build/release_report.md
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyanmarOpenworld-Android-release
+          path: export/MyanmarOpenworld-Android-release*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload release logs and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-report
+          path: build/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.publish_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: "MYANMAR OPEN WORLD - The Last Frontier ${{ inputs.version }}"
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          files: export/MyanmarOpenworld-Android-release*.apk
+          body: |
+            ## MYANMAR OPEN WORLD - THE LAST FRONTIER
+            **G.I KO KO - Powered by I KO KO**
+
+            Offline open-world survival and life-simulation RPG prototype for Android.
+
+            ### Installation
+            1. Download the APK from the assets below.
+            2. On your Android device, allow installation from this source when prompted.
+            3. Install and launch. No login, no internet connection required.
+
+            ### Build facts
+            - Built by GitHub Actions (Godot ${{ env.GODOT_VERSION }}-stable, GL Compatibility renderer).
+            - Includes the `armeabi-v7a` (32-bit ARMv7) native library for devices like the Redmi 9A (Android 10).
+            - Package: `com.gikoko.myanmaropenworld`.
+
+            ### Known limitations
+            - Prototype build: gameplay systems are functional but content and polish are still expanding.
+            - Not yet physically tested on a Redmi 9A by the build pipeline; verify on device after installing.
+            - If release signing secrets are not configured, the APK is debug-signed (development preview).

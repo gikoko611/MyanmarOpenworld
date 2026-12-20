@@ -1,0 +1,19 @@
+# Godot
+.godot/
+*.import
+*.translation
+
+# Build outputs (never commit binaries; CI uploads artifacts/releases)
+export/*.apk
+export/*.aab
+export/*.idsig
+build/
+*.keystore
+*.jks
+*.p12
+
+# Local caches
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp

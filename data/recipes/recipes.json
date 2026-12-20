@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "recipes": [
+    {"id": "craft_rope", "name": "Twist Rope", "category": "material", "station": "none", "inputs": [{"item": "bamboo", "count": 2}], "outputs": [{"item": "rope", "count": 1}], "description": "Twist bamboo fibre into strong rope."},
+    {"id": "craft_rope_fibre", "name": "Rope from Cloth", "category": "material", "station": "none", "inputs": [{"item": "cloth", "count": 1}], "outputs": [{"item": "rope", "count": 1}], "description": "Recycle cloth scraps into rope."},
+    {"id": "craft_fishing_bait", "name": "Fishing Bait", "category": "tool", "station": "none", "inputs": [{"item": "rice", "count": 1}, {"item": "herb", "count": 1}], "outputs": [{"item": "fishing_bait", "count": 3}], "description": "Mix rice and herbs into bait."},
+    {"id": "craft_fishing_rod", "name": "Fishing Rod", "category": "tool", "station": "none", "inputs": [{"item": "bamboo", "count": 3}, {"item": "rope", "count": 1}], "outputs": [{"item": "fishing_rod", "count": 1}], "description": "A simple bamboo fishing rod."},
+    {"id": "craft_watering_can", "name": "Watering Can", "category": "tool", "station": "none", "inputs": [{"item": "iron_scrap", "count": 2}, {"item": "clay", "count": 1}], "outputs": [{"item": "watering_can", "count": 1}], "description": "Bent metal and clay make a fine watering can."},
+    {"id": "craft_knife", "name": "Jungle Knife", "category": "tool", "station": "none", "inputs": [{"item": "iron_scrap", "count": 2}, {"item": "wood", "count": 1}], "outputs": [{"item": "knife", "count": 1}], "description": "Sharpen scrap steel into a working knife."},
+    {"id": "craft_hoe", "name": "Hoe", "category": "tool", "station": "none", "inputs": [{"item": "iron_scrap", "count": 1}, {"item": "wood", "count": 2}], "outputs": [{"item": "hoe", "count": 1}], "description": "A farming hoe for preparing soil."},
+    {"id": "craft_torch", "name": "Torch", "category": "tool", "station": "none", "inputs": [{"item": "wood", "count": 1}, {"item": "cloth", "count": 1}], "outputs": [{"item": "torch", "count": 1}], "description": "A cloth-wrapped torch for night travel."},
+    {"id": "craft_rice_ball", "name": "Rice Ball", "category": "food", "station": "campfire", "inputs": [{"item": "rice", "count": 1}], "outputs": [{"item": "rice_ball", "count": 2}], "description": "Cook rice over a campfire."},
+    {"id": "craft_cooked_fish", "name": "Grilled Fish", "category": "food", "station": "campfire", "inputs": [{"item": "rohu_fish", "count": 1}, {"item": "wood", "count": 1}], "outputs": [{"item": "cooked_fish", "count": 1}], "description": "Grill a fresh catch over a campfire."},
+    {"id": "craft_medicine", "name": "Herbal Medicine", "category": "medicine", "station": "none", "inputs": [{"item": "herb", "count": 3}], "outputs": [{"item": "medicine", "count": 1}], "description": "Boil herbs into a healing remedy."},
+    {"id": "craft_boat_repair_kit", "name": "Boat Repair Kit", "category": "material", "station": "none", "inputs": [{"item": "wood", "count": 2}, {"item": "cloth", "count": 1}, {"item": "iron_scrap", "count": 2}], "outputs": [{"item": "boat_repair_kit", "count": 1}], "description": "Materials to patch a leaking river boat."},
+    {"id": "build_campfire", "name": "Campfire Kit", "category": "building", "station": "none", "inputs": [{"item": "wood", "count": 3}, {"item": "stone", "count": 2}], "outputs": [{"item": "campfire_kit", "count": 1}], "description": "Prepare a campfire kit you can place anywhere."},
+    {"id": "build_chest", "name": "Storage Chest", "category": "building", "station": "none", "inputs": [{"item": "wood", "count": 4}, {"item": "rope", "count": 1}], "outputs": [{"item": "chest", "count": 1}], "description": "Build a chest to store supplies."},
+    {"id": "build_shelter", "name": "Bamboo Shelter", "category": "building", "station": "none", "inputs": [{"item": "bamboo", "count": 6}, {"item": "cloth", "count": 2}, {"item": "rope", "count": 1}], "outputs": [{"item": "shelter", "count": 1}], "description": "A simple shelter for resting and saving."},
+    {"id": "build_fence", "name": "Bamboo Fence", "category": "building", "station": "none", "inputs": [{"item": "bamboo", "count": 2}], "outputs": [{"item": "fence", "count": 1}], "description": "A fence section for your farm."}
+  ]
+}

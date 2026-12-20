@@ -1,0 +1,120 @@
+name: Setup Godot and Android build tools
+description: Installs pinned JDK 17, Android SDK packages, Godot 4.x editor, matching export templates, debug keystore and Godot Android editor settings on a GitHub-hosted runner.
+
+inputs:
+  godot_version:
+    description: Godot version without the -stable suffix
+    required: false
+    default: "4.5.1"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+
+    - name: Set up Android SDK command-line tools
+      uses: android-actions/setup-android@v3
+
+    - name: Install Android SDK packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        yes | sdkmanager --licenses >/dev/null 2>&1 || true
+        sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$ANDROID_HOME}" >> "$GITHUB_ENV"
+        echo "ANDROID_HOME=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" >> "$GITHUB_ENV"
+
+    - name: Cache Godot editor and export templates
+      id: cache-godot
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/godot
+          ~/.local/share/godot/export_templates
+        key: godot-${{ inputs.godot_version }}-linux-templates-v1
+
+    - name: Download Godot editor
+      if: steps.cache-godot.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GODOT_VERSION: ${{ inputs.godot_version }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$HOME/godot"
+        curl -fL --retry 3 --retry-delay 3 -o /tmp/godot_editor.zip \
+          "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+        unzip -q -o /tmp/godot_editor.zip -d "$HOME/godot"
+        chmod +x "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+        "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" --version
+
+    - name: Download matching export templates
+      if: steps.cache-godot.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GODOT_VERSION: ${{ inputs.godot_version }}
+      run: |
+        set -euo pipefail
+        curl -fL --retry 3 --retry-delay 3 -o /tmp/godot_templates.tpz \
+          "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+        rm -rf /tmp/godot_templates_extract
+        mkdir -p /tmp/godot_templates_extract
+        unzip -q -o /tmp/godot_templates.tpz -d /tmp/godot_templates_extract
+        TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+        mkdir -p "$TEMPLATE_DIR"
+        cp -r /tmp/godot_templates_extract/templates/. "$TEMPLATE_DIR/"
+        echo "Installed export templates:"
+        ls -la "$TEMPLATE_DIR" | head -30
+
+    - name: Expose Godot binary
+      shell: bash
+      env:
+        GODOT_VERSION: ${{ inputs.godot_version }}
+      run: |
+        set -euo pipefail
+        GODOT_BIN="$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+        if [ ! -x "$GODOT_BIN" ]; then
+          echo "Godot binary missing at $GODOT_BIN" >&2
+          ls -la "$HOME/godot" || true
+          exit 1
+        fi
+        echo "$HOME/godot" >> "$GITHUB_PATH"
+        echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+        "$GODOT_BIN" --version
+
+    - name: Create debug keystore
+      shell: bash
+      run: |
+        set -euo pipefail
+        keytool -keyalg RSA -genkeypair \
+          -alias androiddebugkey -keypass android \
+          -keystore "$RUNNER_TEMP/debug.keystore" -storepass android \
+          -dname "CN=Android Debug,O=Android,C=US" -validity 10000 -deststoretype pkcs12
+        ls -la "$RUNNER_TEMP/debug.keystore"
+
+    - name: Configure Godot editor settings for Android export
+      shell: bash
+      run: |
+        set -euo pipefail
+        SDK_PATH="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+        mkdir -p "$HOME/.config/godot"
+        cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+        [gd_resource type="EditorSettings" format=3]
+
+        [resource]
+        export/android/android_sdk_path = "${SDK_PATH}"
+        export/android/java_sdk_path = "${JAVA_HOME}"
+        export/android/debug_keystore = "${RUNNER_TEMP}/debug.keystore"
+        export/android/debug_keystore_user = "androiddebugkey"
+        export/android/debug_keystore_pass = "android"
+        EOF
+        cp "$HOME/.config/godot/editor_settings-4.tres" "$HOME/.config/godot/editor_settings-4.5.tres"
+        echo "--- editor settings ---"
+        cat "$HOME/.config/godot/editor_settings-4.tres"
+        echo "--- environment ---"
+        echo "ANDROID_SDK_ROOT=$SDK_PATH"
+        echo "JAVA_HOME=$JAVA_HOME"
+        ls "$SDK_PATH" || true

@@ -1,0 +1,26 @@
+# KNOWN ISSUES & LIMITATIONS
+
+## Build / Device
+- **Not yet run in CI / not device-tested.** The first Android Build workflow run will confirm Godot 4.5.1 Android export and ARMv7 library inclusion; CI can only verify the APK structure, not runtime FPS on the Redmi 9A.
+- Debug APK is debug-signed. Release signing needs GitHub Secrets (see `docs/BUILD_GUIDE.md`).
+- App size: export templates + Godot runtime produce a relatively large debug APK (~40–80 MB expected); release build with signing can be smaller. No AAB output yet.
+- On-device performance (30 FPS target on Helio G25) is unmeasured. Low quality already disables shadows and uses lightweight visuals.
+
+## Content / Polish
+- Visuals are intentionally simple procedural primitives (no imported 3D models or textures yet) to keep the repository small and the prototype runnable on low-end hardware.
+- Burmese (`*_my`) text is stored in data files, but no Myanmar font is bundled; the UI currently displays English to avoid tofu boxes. Next step: bundle a licensed Myanmar font (e.g. Noto Sans Myanmar) and add a language toggle.
+- Story currently has 6 main missions, 5 side missions and 1 hidden endgame mission (12 total). The mission framework supports 500+ but content expansion is ongoing.
+- Regional landmarks outside Green Valley are simple clusters, not full handcrafted settlements yet.
+- NPC-to-NPC and animal sound effects data exist (`sound` field) but only vehicle engine audio is wired up; pickup/UI sound files exist in `assets/audio` but are not yet triggered by events.
+- Storage chest UI is a placeholder message; shelter rest, campfire cooking station and building placement work.
+- Combat/attack is not implemented; the Action button is used for fishing/gathering/emote, which matches the non-combat mission design.
+- Fishing is a simple timed catch (1.8 s) with a weighted fish table, not a full minigame.
+- Boats can only move on water; exiting near deep water searches for the nearest shore within 12 m, so pressing exit in the middle of a wide lake may leave you swimming.
+- Terrain has no collision mesh by design; the player/animal/vehicle controllers follow `WorldInfo.get_height`, so world geometry can't block movement (buildings aren't solid obstacles yet).
+- Mobile back button is not mapped yet; use the on-screen MENU button.
+- English-only UI strings for now; save/settings are device-local (`user://`).
+
+## Known Risks to Watch in First CI Run
+- Godot `editor_settings-4.tres` Android SDK/JDK/keystore properties may differ slightly by version; workflow prints the settings and export logs to help diagnose.
+- If `--export-debug` with prebuilt templates requires an additional SDK component, the Android Build logs will show it and the workflow will be adjusted.
+- GDScript strict typing issues can surface at import/test time; the Validate Project workflow reports the exact script and line.

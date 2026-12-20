@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "npcs": [
+    {
+      "id": "u_ba", "name": "Elder U Ba", "name_my": "ဦးဘ", "role": "village_elder", "faction": "kyauktan_village",
+      "color": "#c9a227", "home": {"x": 6, "z": -6},
+      "schedule": [
+        {"from": 6, "to": 18, "x": 2, "z": 0, "activity": "greeting_villagers"},
+        {"from": 18, "to": 22, "x": 6, "z": -6, "activity": "resting"},
+        {"from": 22, "to": 6, "x": 6, "z": -6, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Welcome home, child of Kyauktan. Your grandfather's farm still remembers you.", "The valley is peaceful, but the old paths remember older stories."],
+        "greeting_my": ["ကျောက်တန်းရွာရဲ့ သားရေ ပြန်လာတာကြိုဆိုပါတယ်။ အဘိုးရဲ့ လယ်ကွင်းက မင်းကို မမေ့သေးဘူး။", "ချိုင့်ဝှမ်းက အေးချမ်းပေမဲ့ လမ်းဟောင်းတွေက ပုံပြင်ဟောင်းတွေကို မှတ်မိနေတယ်။"],
+        "hint": "Speak with Daw Hla at the farm. She knew your grandfather well."
+      },
+      "shop": null, "quests": ["main_01_homecoming", "main_06_trail_of_gold", "side_misty_path"]
+    },
+    {
+      "id": "daw_hla", "name": "Daw Hla", "name_my": "ဒေါ်လှ", "role": "farmer", "faction": "kyauktan_village",
+      "color": "#7fa650", "home": {"x": -28, "z": 20},
+      "schedule": [
+        {"from": 5, "to": 17, "x": -30, "z": 14, "activity": "farming"},
+        {"from": 17, "to": 20, "x": 0, "z": -4, "activity": "chatting"},
+        {"from": 20, "to": 5, "x": -28, "z": 20, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["The soil here is rich, but rice needs patience and water.", "Your grandfather could grow rice on a stone. You have his hands."],
+        "greeting_my": ["ဒီမြေက မြေကောင်းပါ၊ ဒါပေမဲ့ စပါးက စိတ်ရှည်မှုနဲ့ ရေလိုတယ်။", "မင်းအဘိုးက ကျောက်ပေါ်မှာတောင် စပါးစိုက်နိုင်တယ်။ မင်းလက်ကို အဘိုးနဲ့တူတယ်။"],
+        "hint": "Use the hoe on an empty farm plot, then plant a rice seed and water it. Wait for it to ripen."
+      },
+      "shop": null, "quests": ["main_02_first_harvest", "side_lost_goat"]
+    },
+    {
+      "id": "u_thura", "name": "U Thura", "name_my": "ဦးသူရ", "role": "fisherman", "faction": "river_folk",
+      "color": "#4f9fc0", "home": {"x": -44, "z": 12},
+      "schedule": [
+        {"from": 5, "to": 12, "x": -48, "z": 8, "activity": "fishing"},
+        {"from": 12, "to": 15, "x": 0, "z": 6, "activity": "trading"},
+        {"from": 15, "to": 19, "x": -48, "z": 10, "activity": "fishing"},
+        {"from": 19, "to": 5, "x": -44, "z": 12, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["The river gives only to those who wait quietly.", "Rohu fish bite best in the morning shade."],
+        "greeting_my": ["မြစ်က စောင့်ဆိုင်းတတ်သူကိုပဲ ပေးတယ်။", "ငါးသလောက်က မနက်စောစော အရိပ်မှာ ပိုကိုင်တယ်။"],
+        "hint": "Stand near the dock, hold a fishing rod and bait, then press Interact to cast."
+      },
+      "shop": {"id": "thura_fishing", "name": "Fisherman's Tackle", "sell_multiplier": 1.0, "items": [{"item": "fishing_rod", "count": 2, "price": 150}, {"item": "fishing_bait", "count": 20, "price": 5}, {"item": "torch", "count": 5, "price": 25}]},
+      "quests": ["main_03_river_feast", "side_river_crossing"]
+    },
+    {
+      "id": "maing_aye", "name": "Maing Aye", "name_my": "မအေး", "role": "shopkeeper", "faction": "kyauktan_village",
+      "color": "#d4a13a", "home": {"x": 26, "z": -10},
+      "schedule": [
+        {"from": 7, "to": 19, "x": 22, "z": -14, "activity": "shopkeeping"},
+        {"from": 19, "to": 7, "x": 26, "z": -10, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Fresh seeds, clean water, honest prices. What do you need today?", "A full market makes a happy village."],
+        "greeting_my": ["မျိုးစေ့အသစ်၊ ရေသန့်၊ တရားမျှတတဲ့ဈေးနှုန်း။ ဒီနေ့ ဘာလိုလဲ။", "ဈေးက စည်ကားရင် ရွာကလည်း ပျော်တယ်။"],
+        "hint": "Sell what you harvest or fish. Buy seeds and supplies before long journeys."
+      },
+      "shop": {"id": "aye_general", "name": "Kyauktan General Store", "sell_multiplier": 1.0, "items": [{"item": "rice_seed", "count": 20, "price": 8}, {"item": "vegetable_seed", "count": 20, "price": 6}, {"item": "water_bottle", "count": 10, "price": 10}, {"item": "rice_ball", "count": 6, "price": 30}, {"item": "cloth", "count": 8, "price": 30}, {"item": "rope", "count": 5, "price": 40}, {"item": "iron_scrap", "count": 8, "price": 35}, {"item": "fuel_can", "count": 5, "price": 60}, {"item": "tire", "count": 3, "price": 130}, {"item": "fishing_bait", "count": 20, "price": 5}, {"item": "medicine", "count": 5, "price": 45}, {"item": "wood", "count": 10, "price": 10}, {"item": "stone", "count": 10, "price": 8}]},
+      "quests": ["main_04_market_day"]
+    },
+    {
+      "id": "ko_min", "name": "Ko Min", "name_my": "ကိုမင်", "role": "driver", "faction": "kyauktan_village",
+      "color": "#a86a4a", "home": {"x": 18, "z": 8},
+      "schedule": [
+        {"from": 7, "to": 19, "x": 14, "z": 4, "activity": "repairing"},
+        {"from": 19, "to": 7, "x": 18, "z": 8, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Machines have moods, like buffalo. Treat them well and they carry you far.", "That old boat at the dock needs patching again."],
+        "greeting_my": ["စက်တွေက ကျွဲလိုပဲ စိတ်ထားရှိတယ်။ ကောင်းကောင်းဆက်ဆံရင် အဝေးကြီးပို့ပေးတယ်။", "ကမ်းနားက လှေဟောင်းက ထပ်ပြင်ဖို့လိုနေပြီ။"],
+        "hint": "Craft a Boat Repair Kit from wood, cloth and iron scraps, then use the boat at the dock."
+      },
+      "shop": {"id": "min_garage", "name": "Village Garage", "sell_multiplier": 1.0, "items": [{"item": "fuel_can", "count": 6, "price": 60}, {"item": "tire", "count": 4, "price": 130}, {"item": "iron_scrap", "count": 10, "price": 35}, {"item": "boat_repair_kit", "count": 2, "price": 140}]},
+      "quests": ["main_05_engine_trouble"]
+    },
+    {
+      "id": "shin_maung", "name": "Shin Maung", "name_my": "ရှင်မောင်", "role": "healer", "faction": "kyauktan_village",
+      "color": "#6bbf7a", "home": {"x": -8, "z": 14},
+      "schedule": [
+        {"from": 7, "to": 18, "x": -8, "z": 14, "activity": "healing"},
+        {"from": 18, "to": 21, "x": 2, "z": 0, "activity": "chatting"},
+        {"from": 21, "to": 7, "x": -8, "z": 14, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Herbs from the green hills can mend many things.", "Take care of your body, traveler. The road is long."],
+        "greeting_my": ["စိမ်းလန်းတောင်က တောဆေးတွေက အများကြီး ကုသနိုင်တယ်။", "ခရီးသွားရေ ကိုယ်ကို ဂရုစိုက်ပါ။ လမ်းက ရှည်တယ်။"],
+        "hint": "Wild herbs grow near trees and bushes. Three herbs make one medicine."
+      },
+      "shop": {"id": "maung_healer", "name": "Herbal Remedies", "sell_multiplier": 1.1, "items": [{"item": "medicine", "count": 5, "price": 45}, {"item": "herb", "count": 8, "price": 15}]},
+      "quests": ["side_herbal_remedy"]
+    },
+    {
+      "id": "ko_zaw", "name": "Guard Ko Zaw", "name_my": "အစောင့်ကိုဇော်", "role": "guard", "faction": "kyauktan_village",
+      "color": "#8a8f98", "home": {"x": 10, "z": 12},
+      "schedule": [
+        {"from": 6, "to": 14, "x": 28, "z": -2, "activity": "patrolling"},
+        {"from": 14, "to": 22, "x": -10, "z": 2, "activity": "patrolling"},
+        {"from": 22, "to": 6, "x": 10, "z": 12, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["The village is quiet tonight. Stay on the paths after dark.", "If you hear something in the bamboo, it is only the wind."],
+        "greeting_my": ["ဒီည ရွာက အေးချမ်းတယ်။ မှောင်ရင် လမ်းပေါ်ပဲ နေပါ။", "ဝါးတောထဲ အသံကြားရင် လေပဲ ဖြစ်မှာပါ။"],
+        "hint": "Resting at a shelter restores your energy and saves your progress."
+      },
+      "shop": null, "quests": []
+    },
+    {
+      "id": "nang_kham", "name": "Nang Kham", "name_my": "နန်းခမ်း", "role": "traveler", "faction": "frontier_scholars",
+      "color": "#b46fd4", "home": {"x": 24, "z": 4},
+      "schedule": [
+        {"from": 6, "to": 12, "x": 24, "z": -8, "activity": "trading"},
+        {"from": 12, "to": 18, "x": 28, "z": 22, "activity": "exploring"},
+        {"from": 18, "to": 6, "x": 24, "z": 4, "activity": "resting"}
+      ],
+      "dialogue": {
+        "greeting": ["I am mapping every animal of the frontier. Have you seen the deer in the Deep Jungle?", "The wild places are not empty. They are full of quiet neighbours."],
+        "greeting_my": ["ငါ နယ်စွန်းက တိရစ္ဆာန်တွေကို မြေပုံဆွဲနေတယ်။ နက်ရှိုင်းတောထဲက သမင်ကို တွေ့ဖူးလား။", "တောရိုင်းနေရာတွေက လွတ်နေတာမဟုတ်ဘူး။ တိတ်ဆိတ်တဲ့ အိမ်နီးနားချင်းတွေ ပြည့်နေတယ်။"],
+        "hint": "Wild animals flee when you get too close. Approach slowly and observe from a distance."
+      },
+      "shop": {"id": "kham_trader", "name": "Frontier Trader", "sell_multiplier": 1.2, "items": [{"item": "cloth", "count": 6, "price": 30}, {"item": "rope", "count": 6, "price": 40}, {"item": "torch", "count": 5, "price": 25}, {"item": "water_bottle", "count": 6, "price": 10}]},
+      "quests": ["side_wild_observer"]
+    },
+    {
+      "id": "sayar_gyi", "name": "Sayar Gyi", "name_my": "ဆရာကြီး", "role": "trader", "faction": "market_guild",
+      "color": "#e0b050", "home": {"x": 18, "z": -20},
+      "schedule": [
+        {"from": 7, "to": 18, "x": 18, "z": -18, "activity": "trading"},
+        {"from": 18, "to": 7, "x": 18, "z": -20, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Rice from the valley? Fish from the river? I pay fair prices for quality goods.", "Market Town is where the frontier meets the world."],
+        "greeting_my": ["ချိုင့်ဝှမ်းက ဆန်လား။ မြစ်က ငါးလား။ အရည်အသွေးကောင်းရင် ဈေးမျှတစွာ ပေးမယ်။", "ဈေးမြို့က နယ်စွန်းနဲ့ ကမ္ဘာနဲ့ ဆုံရာနေရာပဲ။"],
+        "hint": "Different traders pay different rates. Nang Kham pays well for frontier goods."
+      },
+      "shop": {"id": "gyi_trader", "name": "Gyi Trading Post", "sell_multiplier": 1.15, "items": [{"item": "rice_seed", "count": 20, "price": 8}, {"item": "rope", "count": 8, "price": 40}, {"item": "cloth", "count": 8, "price": 30}, {"item": "iron_scrap", "count": 8, "price": 35}, {"item": "fuel_can", "count": 5, "price": 60}]},
+      "quests": []
+    },
+    {
+      "id": "mi_chan", "name": "Mi Chan", "name_my": "မီချမ်းသာ", "role": "shopkeeper", "faction": "kyauktan_village",
+      "color": "#e08a6a", "home": {"x": 12, "z": 12},
+      "schedule": [
+        {"from": 6, "to": 20, "x": 10, "z": 8, "activity": "selling_food"},
+        {"from": 20, "to": 6, "x": 12, "z": 12, "activity": "sleeping"}
+      ],
+      "dialogue": {
+        "greeting": ["Hot rice balls and cold water! You look hungry, traveler.", "A good meal makes the longest road short."],
+        "greeting_my": ["ထမင်းလုံးပူပူနဲ့ ရေအေးအေး။ ခရီးသွားရေ ဗိုက်ဆာနေပုံရတယ်။", "အစားကောင်းတစ်နပ်က လမ်းရှည်ကို တိုစေတယ်။"],
+        "hint": "Eat food from your inventory to restore hunger and thirst. Rest to restore health."
+      },
+      "shop": {"id": "chan_food", "name": "Mi Chan's Food Stall", "sell_multiplier": 1.0, "items": [{"item": "rice_ball", "count": 10, "price": 30}, {"item": "cooked_fish", "count": 5, "price": 55}, {"item": "water_bottle", "count": 12, "price": 10}, {"item": "mango", "count": 8, "price": 15}, {"item": "banana", "count": 8, "price": 10}, {"item": "egg", "count": 8, "price": 12}, {"item": "milk", "count": 6, "price": 20}]},
+      "quests": []
+    }
+  ]
+}

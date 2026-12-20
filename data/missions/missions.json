@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "main_01_homecoming",
+      "category": "main",
+      "region": "green_valley",
+      "title": "Homecoming",
+      "title_my": "ဇာတိသို့ပြန်လာခြင်း",
+      "giver": "u_ba",
+      "location": {
+        "x": 0,
+        "z": 0
+      },
+      "description": "You have returned to Kyauktan Village to inherit your grandfather's farm. Speak with Village Elder U Ba, walk to the old farm, and gather bamboo for repairs.",
+      "description_my": "အဘိုးရဲ့လယ်ကွင်းကို အမွေခံဖို့ ကျောက်တန်းရွာကို ပြန်လာခဲ့ပါ။ ရွာသူကြီး ဦးဘနဲ့ စကားပြောပြီး လယ်ကွင်းကို သွားကြည့်ကာ ပြုပြင်ဖို့ ဝါးများ ရှာဖွေပါ။",
+      "prerequisites": [],
+      "auto_start": true,
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "talk_elder",
+          "type": "talk_npc",
+          "target": "u_ba",
+          "count": 1,
+          "description": "Speak with Elder U Ba"
+        },
+        {
+          "id": "visit_farm",
+          "type": "visit_location",
+          "target": "player_farm",
+          "count": 1,
+          "description": "Visit Grandfather's Farm"
+        },
+        {
+          "id": "gather_bamboo",
+          "type": "collect_item",
+          "target": "bamboo",
+          "count": 5,
+          "description": "Gather bamboo (0/5)",
+          "optional": false
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_visit_market",
+          "type": "visit_location",
+          "target": "valley_market",
+          "count": 1,
+          "description": "Optional: visit the village market"
+        }
+      ],
+      "rewards": {
+        "money": 100,
+        "items": [
+          {
+            "item": "hoe",
+            "count": 1
+          },
+          {
+            "item": "rice_seed",
+            "count": 4
+          }
+        ],
+        "relationship": {
+          "u_ba": 5
+        }
+      }
+    },
+    {
+      "id": "main_02_first_harvest",
+      "category": "farming",
+      "region": "green_valley",
+      "title": "First Harvest",
+      "title_my": "ပထမဆုံးရိတ်သိမ်း",
+      "giver": "daw_hla",
+      "location": {
+        "x": -34,
+        "z": 18
+      },
+      "description": "Daw Hla says the farm soil is still good. Plant rice seeds in the farm plots, water them, and harvest two crops.",
+      "description_my": "ဒေါ်လှက လယ်မြေက ကောင်းနေဆဲလို့ ပြောသည်။ စပါးမျိုးစေ့များကို စိုက်ပျိုး၊ ရေလောင်းပြီး နှစ်ခုရိတ်သိမ်းပါ။",
+      "prerequisites": [
+        "main_01_homecoming"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "rice_seed",
+          "count": 2
+        },
+        {
+          "item": "watering_can",
+          "count": 1
+        }
+      ],
+      "objectives": [
+        {
+          "id": "talk_hla",
+          "type": "talk_npc",
+          "target": "daw_hla",
+          "count": 1,
+          "description": "Speak with Daw Hla"
+        },
+        {
+          "id": "plant_rice",
+          "type": "plant_crop",
+          "target": "rice",
+          "count": 2,
+          "description": "Plant rice in farm plots (0/2)"
+        },
+        {
+          "id": "water_rice",
+          "type": "water_crop",
+          "target": "rice",
+          "count": 2,
+          "description": "Water the rice crops (0/2)"
+        },
+        {
+          "id": "harvest_rice",
+          "type": "harvest_crop",
+          "target": "rice",
+          "count": 2,
+          "description": "Harvest ripe rice (0/2)"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 150,
+        "items": [
+          {
+            "item": "rice_seed",
+            "count": 4
+          },
+          {
+            "item": "rice_ball",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "daw_hla": 8
+        }
+      }
+    },
+    {
+      "id": "main_03_river_feast",
+      "category": "fishing",
+      "region": "green_valley",
+      "title": "River Feast",
+      "title_my": "မြစ်ကမ်းပွဲ",
+      "giver": "u_thura",
+      "location": {
+        "x": -48,
+        "z": 10
+      },
+      "description": "The village is preparing a feast. Fisherman U Thura lends you a rod. Catch two Rohu fish and bring them to Daw Hla.",
+      "description_my": "ရွာမှာ ပွဲပြင်နေသည်။ တံငါသည် ဦးသူရက ငါးမျှားတံကို ငှားပေးသည်။ ငါးသလောက်နှစ်ကောင်ဖမ်းပြီး ဒေါ်လှထံ ပို့ပေးပါ။",
+      "prerequisites": [
+        "main_02_first_harvest"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "fishing_rod",
+          "count": 1
+        },
+        {
+          "item": "fishing_bait",
+          "count": 5
+        }
+      ],
+      "objectives": [
+        {
+          "id": "talk_thura",
+          "type": "talk_npc",
+          "target": "u_thura",
+          "count": 1,
+          "description": "Speak with U Thura at the dock"
+        },
+        {
+          "id": "catch_rohu",
+          "type": "catch_fish",
+          "target": "rohu_fish",
+          "count": 2,
+          "description": "Catch Rohu fish (0/2)"
+        },
+        {
+          "id": "deliver_rohu",
+          "type": "deliver_item",
+          "target": "daw_hla",
+          "item": "rohu_fish",
+          "count": 2,
+          "description": "Deliver 2 Rohu fish to Daw Hla"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 200,
+        "items": [
+          {
+            "item": "rice_ball",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "u_thura": 6,
+          "daw_hla": 5
+        }
+      }
+    },
+    {
+      "id": "main_04_market_day",
+      "category": "trading",
+      "region": "green_valley",
+      "title": "Market Day",
+      "title_my": "ဈေးရောင်းဈေးဝယ်နေ့",
+      "giver": "maing_aye",
+      "location": {
+        "x": 22,
+        "z": -14
+      },
+      "description": "Maing Aye runs the village shop. Learn the trading life: sell three items at the market and earn money for the village.",
+      "description_my": "မအေးသည် ရွာဈေးဆိုင်ကို ဖွင့်ထားသည်။ ဈေးတွင် ပစ္စည်းသုံးမျိုး ရောင်းပြီး ရွာအတွက် ဝင်ငွေရှာပါ။",
+      "prerequisites": [
+        "main_03_river_feast"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "talk_aye",
+          "type": "talk_npc",
+          "target": "maing_aye",
+          "count": 1,
+          "description": "Speak with Maing Aye"
+        },
+        {
+          "id": "sell_three",
+          "type": "sell_item",
+          "target": "any",
+          "count": 3,
+          "description": "Sell items at a shop (0/3)"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_buy_seeds",
+          "type": "buy_item",
+          "target": "any",
+          "count": 1,
+          "description": "Optional: buy something from a shop"
+        }
+      ],
+      "rewards": {
+        "money": 250,
+        "items": [
+          {
+            "item": "chest",
+            "count": 1
+          },
+          {
+            "item": "bamboo",
+            "count": 4
+          }
+        ],
+        "relationship": {
+          "maing_aye": 8
+        }
+      }
+    },
+    {
+      "id": "main_05_engine_trouble",
+      "category": "vehicle",
+      "region": "green_valley",
+      "title": "Engine Trouble",
+      "title_my": "စက်ပိုင်းဆိုင်ရာ ပြဿနာ",
+      "giver": "ko_min",
+      "location": {
+        "x": 14,
+        "z": 4
+      },
+      "description": "Ko Min the mechanic's river boat is leaking. Craft a boat repair kit and take the boat out on the river.",
+      "description_my": "စက်ပြင်သမား ကိုမင်ရဲ့ လှေက ရေယိုနေသည်။ လှေပြင်ပစ္စည်း လုပ်ပြီး လှေကို မြစ်ထဲ မောင်းပါ။",
+      "prerequisites": [
+        "main_04_market_day"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "talk_min",
+          "type": "talk_npc",
+          "target": "ko_min",
+          "count": 1,
+          "description": "Speak with Ko Min"
+        },
+        {
+          "id": "craft_repair_kit",
+          "type": "craft_item",
+          "target": "boat_repair_kit",
+          "count": 1,
+          "description": "Craft a Boat Repair Kit"
+        },
+        {
+          "id": "ride_boat",
+          "type": "enter_vehicle",
+          "target": "boat",
+          "count": 1,
+          "description": "Board and drive the river boat"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 300,
+        "items": [
+          {
+            "item": "fuel_can",
+            "count": 2
+          },
+          {
+            "item": "iron_scrap",
+            "count": 3
+          }
+        ],
+        "relationship": {
+          "ko_min": 10
+        }
+      }
+    },
+    {
+      "id": "main_06_trail_of_gold",
+      "category": "exploration",
+      "region": "misty_mountains",
+      "title": "Trail of Gold",
+      "title_my": "ရွှေလမ်းကြောင်း",
+      "giver": "u_ba",
+      "location": {
+        "x": 0,
+        "z": 0
+      },
+      "description": "U Ba remembers your grandfather speaking of a Golden Trail. Find the journal page hidden in Echo Cave in the Misty Mountains.",
+      "description_my": "ဦးဘက အဘိုးက ရွှေလမ်းကြောင်းအကြောင်း ပြောခဲ့ဖူးသည်ကို သတိရသည်။ မြူဆိုင်းတောင်တန်းရှိ ပဲ့တင်သံဂူထဲ ဝှက်ထားသော မှတ်စုစာမျက်နှာကို ရှာပါ။",
+      "prerequisites": [
+        "main_05_engine_trouble"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "talk_ba",
+          "type": "talk_npc",
+          "target": "u_ba",
+          "count": 1,
+          "description": "Speak with Elder U Ba"
+        },
+        {
+          "id": "visit_cave",
+          "type": "visit_location",
+          "target": "echo_cave",
+          "count": 1,
+          "description": "Find Echo Cave in the Misty Mountains"
+        },
+        {
+          "id": "find_journal",
+          "type": "collect_item",
+          "target": "grandfather_journal",
+          "count": 1,
+          "description": "Find Grandfather's Journal Page"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_waterfall",
+          "type": "visit_location",
+          "target": "silver_waterfall",
+          "count": 1,
+          "description": "Optional: visit Silver Waterfall"
+        }
+      ],
+      "rewards": {
+        "money": 500,
+        "items": [
+          {
+            "item": "medicine",
+            "count": 3
+          },
+          {
+            "item": "torch",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "u_ba": 12
+        }
+      }
+    },
+    {
+      "id": "side_lost_goat",
+      "category": "village",
+      "region": "green_valley",
+      "title": "The Lost Goat",
+      "title_my": "ပျောက်ဆုံးသောဆိတ်",
+      "giver": "daw_hla",
+      "location": {
+        "x": 30,
+        "z": 48
+      },
+      "description": "Daw Hla's goat wandered off toward the meadow east of the village. Check the meadow and find it.",
+      "description_my": "ဒေါ်လှရဲ့ ဆိတ်က ရွာအရှေ့ဘက် မြက်ခင်းသို့ လွင့်သွားသည်။ မြက်ခင်းကို သွားကြည့်ပြီး ရှာပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "visit_meadow",
+          "type": "visit_location",
+          "target": "goat_meadow",
+          "count": 1,
+          "description": "Search Goat Meadow"
+        },
+        {
+          "id": "see_goat",
+          "type": "observe_animal",
+          "target": "goat",
+          "count": 1,
+          "description": "Find the goat in the meadow"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 80,
+        "items": [
+          {
+            "item": "milk",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "daw_hla": 6
+        }
+      }
+    },
+    {
+      "id": "side_herbal_remedy",
+      "category": "survival",
+      "region": "green_valley",
+      "title": "Herbal Remedy",
+      "title_my": "တောဆေးနည်း",
+      "giver": "shin_maung",
+      "location": {
+        "x": -8,
+        "z": 14
+      },
+      "description": "Healer Shin Maung needs wild herbs to prepare medicine for the village elders. Gather five herbs and craft one medicine.",
+      "description_my": "ဆေးဆရာ ရှင်မောင်က ရွာသူကြီးများအတွက် ဆေးလုပ်ရန် တောဆေးပင်များ လိုနေသည်။ တောဆေးငါးပင် ရှာပြီး မြန်မာဆေးတစ်လုံး လုပ်ပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "gather_herbs",
+          "type": "collect_item",
+          "target": "herb",
+          "count": 5,
+          "description": "Gather wild herbs (0/5)"
+        },
+        {
+          "id": "craft_medicine",
+          "type": "craft_item",
+          "target": "medicine",
+          "count": 1,
+          "description": "Craft Herbal Medicine"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 120,
+        "items": [
+          {
+            "item": "medicine",
+            "count": 1
+          },
+          {
+            "item": "water_bottle",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "shin_maung": 10
+        }
+      }
+    },
+    {
+      "id": "side_wild_observer",
+      "category": "wildlife",
+      "region": "deep_jungle",
+      "title": "Wild Observer",
+      "title_my": "တောရိုင်းလေ့လာသူ",
+      "giver": "nang_kham",
+      "location": {
+        "x": 330,
+        "z": -190
+      },
+      "description": "Nang Kham is documenting the wildlife of the frontier. Observe a deer, a monkey and a bird without harming them.",
+      "description_my": "နန်းခမ်းသည် နယ်စွန်းရှိ တောရိုင်းတိရစ္ဆာန်များကို မှတ်တမ်းတင်နေသည်။ သမင်၊ မျောက်နှင့် ငှက်တို့ကို မထိခိုက်စေဘဲ လေ့လာပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "observe_deer",
+          "type": "observe_animal",
+          "target": "deer",
+          "count": 1,
+          "description": "Observe a deer"
+        },
+        {
+          "id": "observe_monkey",
+          "type": "observe_animal",
+          "target": "monkey",
+          "count": 1,
+          "description": "Observe a monkey"
+        },
+        {
+          "id": "observe_bird",
+          "type": "observe_animal",
+          "target": "bird",
+          "count": 1,
+          "description": "Observe a bird"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 180,
+        "items": [
+          {
+            "item": "fishing_bait",
+            "count": 5
+          },
+          {
+            "item": "rope",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "nang_kham": 10
+        }
+      }
+    },
+    {
+      "id": "side_river_crossing",
+      "category": "delivery",
+      "region": "river_lands",
+      "title": "Riverside Camp",
+      "title_my": "မြစ်ကမ်းစခန်း",
+      "giver": "u_thura",
+      "location": {
+        "x": -298,
+        "z": 140
+      },
+      "description": "U Thura wants a safe rest stop for fishermen downriver. Visit the fishing camp and place a campfire there.",
+      "description_my": "ဦးသူရက မြစ်အောက်ပိုင်း တံငါသည်များအတွက် အနားယူစခန်း လိုလားသည်။ ငါးဖမ်းစခန်းသို့သွားပြီး မီးပုံတစ်ခု ထားပေးပါ။",
+      "prerequisites": [
+        "main_03_river_feast"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "campfire_kit",
+          "count": 1
+        }
+      ],
+      "objectives": [
+        {
+          "id": "visit_camp",
+          "type": "visit_location",
+          "target": "fishing_camp",
+          "count": 1,
+          "description": "Travel to the Fishing Camp"
+        },
+        {
+          "id": "place_campfire",
+          "type": "place_building",
+          "target": "campfire_kit",
+          "count": 1,
+          "description": "Place a campfire at the camp"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 160,
+        "items": [
+          {
+            "item": "wood",
+            "count": 5
+          }
+        ],
+        "relationship": {
+          "u_thura": 8
+        }
+      }
+    },
+    {
+      "id": "side_misty_path",
+      "category": "exploration",
+      "region": "misty_mountains",
+      "title": "The Misty Path",
+      "title_my": "မြူဆိုင်းလမ်း",
+      "giver": "u_ba",
+      "location": {
+        "x": -330,
+        "z": -230
+      },
+      "description": "The mountain road is old and half-forgotten. Reach Misty Ridge Village and visit the Silver Waterfall to map the route for travelers.",
+      "description_my": "တောင်လမ်းက ဟောင်းနွမ်းပြီး မေ့လျော့ခံထားရသည်။ မြူဆိုင်းကျေးရွာကို ရောက်ပြီး ငွေရောင်ရေတံခွန်ကို သွားကြည့်ကာ ခရီးသွားများအတွက် လမ်းကြောင်း မှတ်တမ်းတင်ပါ။",
+      "prerequisites": [
+        "main_06_trail_of_gold"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "visit_misty_village",
+          "type": "visit_location",
+          "target": "misty_village",
+          "count": 1,
+          "description": "Reach Misty Ridge Village"
+        },
+        {
+          "id": "visit_waterfall",
+          "type": "visit_location",
+          "target": "silver_waterfall",
+          "count": 1,
+          "description": "Visit Silver Waterfall"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 400,
+        "items": [
+          {
+            "item": "medicine",
+            "count": 2
+          },
+          {
+            "item": "torch",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "u_ba": 8
+        }
+      }
+    },
+    {
+      "id": "hidden_golden_trail",
+      "category": "hidden",
+      "region": "wild_frontier",
+      "title": "The Golden Trail's End",
+      "title_my": "ရွှေလမ်းကြောင်း၏အဆုံး",
+      "giver": null,
+      "location": {
+        "x": 430,
+        "z": 400
+      },
+      "description": "The journal page points beyond the Wild Frontier. Follow the trail to its end and witness the wild boar guardians of the old forest.",
+      "description_my": "မှတ်စုစာမျက်နှာက တောရိုင်းနယ်စွန်းကို ကျော်လွန်သွားသည်ဟု ညွှန်ပြသည်။ လမ်းကြောင်းအဆုံးသို့ လိုက်ပါပြီး တောဝက်စောင့်ရှောက်သူများကို တွေ့ပါ။",
+      "prerequisites": [
+        "main_06_trail_of_gold"
+      ],
+      "hidden": true,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "reach_trail_end",
+          "type": "visit_location",
+          "target": "golden_trail_end",
+          "count": 1,
+          "description": "Reach The Golden Trail's End"
+        },
+        {
+          "id": "observe_boar",
+          "type": "observe_animal",
+          "target": "wild_boar",
+          "count": 1,
+          "description": "Observe a wild boar guardian"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 2000,
+        "items": [
+          {
+            "item": "medicine",
+            "count": 3
+          }
+        ],
+        "relationship": {
+          "u_ba": 20
+        }
+      }
+    }
+  ]
+}

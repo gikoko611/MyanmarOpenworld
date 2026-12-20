@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "world_size": 1800,
+  "water_level": -1.0,
+  "spawn": {"x": 0, "z": 6},
+  "regions": [
+    {
+      "id": "green_valley", "name": "Green Valley", "name_my": "စိမ်းလန်းသောချိုင့်ဝှမ်း",
+      "description": "Rural villages, rice fields, farms and quiet roads along the river.",
+      "center": {"x": 0, "z": 0}, "radius": 230,
+      "biome": "valley", "elevation": 0.3, "amplitude": 1.4,
+      "tree_density": 0.45, "grass_color": "#6f9a4a", "soil_color": "#7a6448",
+      "locations": [
+        {"id": "kyauktan_village", "name": "Kyauktan Village", "type": "village", "x": 0, "z": 0, "radius": 34, "elevation": 0.2, "flatten": true, "flatten_radius": 46},
+        {"id": "player_farm", "name": "Grandfather's Farm", "type": "farm", "x": -34, "z": 18, "radius": 18, "elevation": 0.2, "flatten": true, "flatten_radius": 24},
+        {"id": "valley_market", "name": "Village Market", "type": "market", "x": 22, "z": -14, "radius": 12, "elevation": 0.2, "flatten": true, "flatten_radius": 16},
+        {"id": "bamboo_grove", "name": "Bamboo Grove", "type": "resource", "x": 48, "z": 34, "radius": 16, "elevation": 0.4},
+        {"id": "goat_meadow", "name": "Goat Meadow", "type": "landmark", "x": 30, "z": 48, "radius": 14, "elevation": 0.7},
+        {"id": "river_dock", "name": "Kyauktan Dock", "type": "dock", "x": -48, "z": 10, "radius": 12, "elevation": -0.3, "flatten": true, "flatten_radius": 8.5}
+      ]
+    },
+    {
+      "id": "golden_fields", "name": "Golden Fields", "name_my": "ရွှေရောင်လယ်ကွင်းများ",
+      "description": "Wide rice farms, plantations and hard-working rural communities.",
+      "center": {"x": 240, "z": 150}, "radius": 200,
+      "biome": "fields", "elevation": 0.6, "amplitude": 0.9,
+      "tree_density": 0.25, "grass_color": "#c2a94a", "soil_color": "#8a6a3f",
+      "locations": [
+        {"id": "golden_hamlet", "name": "Golden Hamlet", "type": "village", "x": 240, "z": 150, "radius": 24, "elevation": 0.6, "flatten": true, "flatten_radius": 32},
+        {"id": "tea_plantation", "name": "Tea Plantation", "type": "plantation", "x": 290, "z": 190, "radius": 18, "elevation": 1.2}
+      ]
+    },
+    {
+      "id": "river_lands", "name": "River Lands", "name_my": "မြစ်ရေပြင်",
+      "description": "Rivers, lakes, fishing grounds, boat routes and riverside villages.",
+      "center": {"x": -250, "z": 130}, "radius": 220,
+      "biome": "river", "elevation": -0.4, "amplitude": 0.7,
+      "tree_density": 0.4, "grass_color": "#5f9a5a", "soil_color": "#6a6a52",
+      "locations": [
+        {"id": "river_village", "name": "Thaya Riverside", "type": "village", "x": -250, "z": 130, "radius": 22, "elevation": 0.2, "flatten": true, "flatten_radius": 30},
+        {"id": "inle_lake", "name": "Inle Lake", "type": "lake", "x": -320, "z": 170, "radius": 52, "elevation": -2.0},
+        {"id": "fishing_camp", "name": "Fishing Camp", "type": "fishing", "x": -298, "z": 140, "radius": 10, "elevation": -0.2, "flatten": true, "flatten_radius": 12}
+      ]
+    },
+    {
+      "id": "market_town", "name": "Market Town", "name_my": "ဈေးမြို့",
+      "description": "Shops, traders, busy NPC communities and vehicle services.",
+      "center": {"x": 140, "z": 300}, "radius": 180,
+      "biome": "town", "elevation": 0.8, "amplitude": 0.5,
+      "tree_density": 0.15, "grass_color": "#7d8f55", "soil_color": "#8c7b60",
+      "locations": [
+        {"id": "market_town_center", "name": "Nyaung Market", "type": "town", "x": 140, "z": 300, "radius": 30, "elevation": 0.8, "flatten": true, "flatten_radius": 42},
+        {"id": "town_garage", "name": "Town Garage", "type": "garage", "x": 172, "z": 288, "radius": 10, "elevation": 0.8, "flatten": true, "flatten_radius": 14}
+      ]
+    },
+    {
+      "id": "misty_mountains", "name": "Misty Mountains", "name_my": "မြူဆိုင်းတောင်တန်း",
+      "description": "Mountain paths, forests, waterfalls, caves and remote settlements.",
+      "center": {"x": -330, "z": -230}, "radius": 270,
+      "biome": "mountain", "elevation": 12.0, "amplitude": 5.5,
+      "tree_density": 0.6, "grass_color": "#4f7a4a", "soil_color": "#6d6258",
+      "locations": [
+        {"id": "misty_village", "name": "Misty Ridge Village", "type": "village", "x": -330, "z": -230, "radius": 20, "elevation": 11.0, "flatten": true, "flatten_radius": 28},
+        {"id": "silver_waterfall", "name": "Silver Waterfall", "type": "landmark", "x": -390, "z": -290, "radius": 16, "elevation": 9.0},
+        {"id": "echo_cave", "name": "Echo Cave", "type": "cave", "x": -280, "z": -300, "radius": 14, "elevation": 13.0}
+      ]
+    },
+    {
+      "id": "deep_jungle", "name": "Deep Jungle", "name_my": "နက်ရှိုင်းသောတော",
+      "description": "Dense vegetation, wildlife habitats, hidden places and survival resources.",
+      "center": {"x": 330, "z": -190}, "radius": 270,
+      "biome": "jungle", "elevation": 2.5, "amplitude": 2.8,
+      "tree_density": 0.95, "grass_color": "#3f6f3a", "soil_color": "#5a4a34",
+      "locations": [
+        {"id": "jungle_clearing", "name": "Hidden Clearing", "type": "landmark", "x": 330, "z": -190, "radius": 18, "elevation": 3.0, "flatten": true, "flatten_radius": 22},
+        {"id": "jungle_ruins", "name": "Old Stone Ruins", "type": "hidden", "x": 380, "z": -240, "radius": 14, "elevation": 3.4, "hidden": true}
+      ]
+    },
+    {
+      "id": "highland_frontier", "name": "Highland Frontier", "name_my": "တောင်ပေါ်နယ်စပ်",
+      "description": "Highland villages, terraced hills, forest roads and remote settlements.",
+      "center": {"x": -110, "z": -380}, "radius": 230,
+      "biome": "highland", "elevation": 8.0, "amplitude": 3.5,
+      "tree_density": 0.55, "grass_color": "#6a8a4d", "soil_color": "#74624c",
+      "locations": [
+        {"id": "highland_village", "name": "Htee Khaung Village", "type": "village", "x": -110, "z": -380, "radius": 20, "elevation": 8.2, "flatten": true, "flatten_radius": 28},
+        {"id": "highland_pass", "name": "Windy Pass", "type": "landmark", "x": -60, "z": -420, "radius": 14, "elevation": 9.0}
+      ]
+    },
+    {
+      "id": "wild_frontier", "name": "Wild Frontier", "name_my": "တောရိုင်းနယ်စွန်း",
+      "description": "A vast wilderness of wildlife, rare resources and endgame discoveries.",
+      "center": {"x": 380, "z": 350}, "radius": 280,
+      "biome": "wild", "elevation": 4.0, "amplitude": 4.2,
+      "tree_density": 0.8, "grass_color": "#577a44", "soil_color": "#66543f",
+      "locations": [
+        {"id": "frontier_camp", "name": "Last Light Camp", "type": "camp", "x": 380, "z": 350, "radius": 16, "elevation": 4.2, "flatten": true, "flatten_radius": 22},
+        {"id": "golden_trail_end", "name": "The Golden Trail's End", "type": "endgame", "x": 430, "z": 400, "radius": 18, "elevation": 5.0, "hidden": true}
+      ]
+    }
+  ]
+}

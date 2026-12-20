@@ -1,0 +1,115 @@
+name: Validate Project
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.5.1"
+
+jobs:
+  validate:
+    name: Data, script, scene and gameplay validation
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python syntax check for tools
+        run: python3 -m py_compile tools/validate_data.py
+
+      - name: Validate game data (JSON, IDs, references, missions)
+        run: |
+          mkdir -p build
+          python3 tools/validate_data.py
+
+      - name: Cache Godot editor
+        id: cache-godot-editor
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-editor-v1
+
+      - name: Download Godot editor
+        if: steps.cache-godot-editor.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/godot"
+          curl -fL --retry 3 --retry-delay 3 -o /tmp/godot_editor.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q -o /tmp/godot_editor.zip -d "$HOME/godot"
+          chmod +x "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+
+      - name: Expose Godot binary
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --version
+
+      - name: Import project resources
+        run: |
+          set -o pipefail
+          mkdir -p build
+          timeout 600 "$GODOT_BIN" --headless --path . --import 2>&1 | tee build/import.log
+
+      - name: Run automated gameplay tests
+        run: |
+          set -o pipefail
+          timeout 300 "$GODOT_BIN" --headless --path . res://tests/run_tests.tscn 2>&1 | tee build/tests.log
+
+      - name: Smoke test main scene
+        run: |
+          set -o pipefail
+          timeout 180 "$GODOT_BIN" --headless --path . --quit-after 90 -- --smoke 2>&1 | tee build/smoke.log
+
+      - name: Write validation report
+        if: always()
+        run: |
+          {
+            echo "# Validation Report"
+            echo ""
+            echo "- Godot: ${GODOT_VERSION}-stable"
+            echo "- Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo ""
+            if [ -f build/data_validation_report.txt ]; then
+              echo '```'
+              cat build/data_validation_report.txt
+              echo '```'
+            fi
+            if [ -f build/tests.log ]; then
+              echo "## Automated tests"
+              echo '```'
+              tail -n 60 build/tests.log
+              echo '```'
+            fi
+            if [ -f build/smoke.log ]; then
+              echo "## Main scene smoke test"
+              echo '```'
+              tail -n 40 build/smoke.log
+              echo '```'
+            fi
+          } > build/validation_report.md
+          cat build/validation_report.md
+
+      - name: Upload validation logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: build/
+          if-no-files-found: warn
+          retention-days: 14

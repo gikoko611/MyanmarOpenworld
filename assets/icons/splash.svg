@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.5" stop-color="#d4a13a"/>
+      <stop offset="1" stop-color="#8a5a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="512" fill="#080705"/>
+  <rect x="18" y="18" width="988" height="476" rx="24" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.6"/>
+  <text x="512" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="78" font-weight="bold" fill="url(#gold)" letter-spacing="8">MYANMAR OPEN WORLD</text>
+  <text x="512" y="268" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#ffe9a8" letter-spacing="14">THE LAST FRONTIER</text>
+  <line x1="280" y1="308" x2="744" y2="308" stroke="#d4a13a" stroke-width="2"/>
+  <text x="512" y="366" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#d4a13a" letter-spacing="8">G.I KO KO</text>
+  <text x="512" y="412" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#bfa15f" letter-spacing="5">POWERED BY I KO KO</text>
+</svg>

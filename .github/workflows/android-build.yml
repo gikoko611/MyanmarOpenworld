@@ -1,0 +1,185 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.5.1"
+
+jobs:
+  android_debug:
+    name: Validate, test and export Android APKs
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate game data
+        run: |
+          set -euo pipefail
+          mkdir -p build export
+          python3 -m py_compile tools/validate_data.py
+          python3 tools/validate_data.py
+
+      - name: Setup Godot + Android SDK + JDK + export templates
+        uses: ./.github/actions/setup-godot-android
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+
+      - name: Import project resources
+        run: |
+          set -o pipefail
+          timeout 600 "$GODOT_BIN" --headless --path . --import 2>&1 | tee build/import.log
+
+      - name: Run automated gameplay tests
+        run: |
+          set -o pipefail
+          timeout 300 "$GODOT_BIN" --headless --path . res://tests/run_tests.tscn 2>&1 | tee build/tests.log
+
+      - name: Smoke test main scene (headless new game)
+        run: |
+          set -o pipefail
+          timeout 240 "$GODOT_BIN" --headless --path . --quit-after 90 -- --smoke 2>&1 | tee build/smoke.log
+
+      - name: Export Android ARMv7 debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -o pipefail
+          mkdir -p export
+          timeout 900 "$GODOT_BIN" --headless --path . --export-debug "Android ARMv7" export/MyanmarOpenworld-Android-ARMv7-debug.apk 2>&1 | tee build/export-armv7.log
+
+      - name: Export Android Universal (ARMv7 + ARM64) debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -o pipefail
+          mkdir -p export
+          timeout 900 "$GODOT_BIN" --headless --path . --export-debug "Android Universal" export/MyanmarOpenworld-Android-debug.apk 2>&1 | tee build/export-universal.log
+
+      - name: Validate APK output and ARMv7 architecture
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS_DIR="$(ls -d "${ANDROID_SDK_ROOT:-$ANDROID_HOME}"/build-tools/* | sort -V | tail -n 1)"
+          echo "Build tools: $BUILD_TOOLS_DIR"
+          for APK in export/MyanmarOpenworld-Android-ARMv7-debug.apk export/MyanmarOpenworld-Android-debug.apk; do
+            echo "=== Checking $APK ==="
+            if [ ! -f "$APK" ]; then
+              echo "ERROR: APK was not produced: $APK" >&2
+              exit 1
+            fi
+            SIZE="$(stat -c%s "$APK")"
+            echo "Size: $SIZE bytes"
+            if [ "$SIZE" -lt 1000000 ]; then
+              echo "ERROR: APK is unexpectedly small ($SIZE bytes)" >&2
+              exit 1
+            fi
+            if ! unzip -l "$APK" | grep -q "lib/armeabi-v7a/libgodot_android.so"; then
+              echo "ERROR: ARMv7 native library missing from $APK" >&2
+              unzip -l "$APK" | grep "lib/" || true
+              exit 1
+            fi
+            if ! unzip -l "$APK" | grep -q "assets/"; then
+              echo "ERROR: Godot assets missing from $APK" >&2
+              exit 1
+            fi
+            "$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" > "build/$(basename "$APK").badging.txt"
+            grep -E "^(package:|sdkVersion:|targetSdkVersion:|native-code:|application-label:)" "build/$(basename "$APK").badging.txt" || true
+            if ! grep -q "package: name='com.gikoko.myanmaropenworld'" "build/$(basename "$APK").badging.txt"; then
+              echo "ERROR: Unexpected package name in $APK" >&2
+              exit 1
+            fi
+            if ! grep -q "armeabi-v7a" "build/$(basename "$APK").badging.txt"; then
+              echo "ERROR: APK badging does not report armeabi-v7a" >&2
+              exit 1
+            fi
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK" > "build/$(basename "$APK").signature.txt"
+            grep -E "Verifies|Verified using" "build/$(basename "$APK").signature.txt" || true
+          done
+          echo "APK validation passed."
+
+      - name: Generate build report
+        if: always()
+        run: |
+          {
+            echo "# Android Build Report"
+            echo ""
+            echo "- Godot: ${GODOT_VERSION}-stable (GL Compatibility renderer)"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- JDK: $(java -version 2>&1 | head -n 1)"
+            echo "- Android SDK: ${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+            echo ""
+            echo "## APK files"
+            for f in export/*.apk; do
+              if [ -f "$f" ]; then
+                echo "- $(basename "$f"): $(stat -c%s "$f") bytes, sha256 $(sha256sum "$f" | cut -d' ' -f1)"
+                echo ""
+                echo '```'
+                unzip -l "$f" | grep -E "lib/|assets/" | head -n 25 || true
+                echo '```'
+              fi
+            done
+            for f in build/*.badging.txt build/*.signature.txt; do
+              if [ -f "$f" ]; then
+                echo "## $(basename "$f")"
+                echo '```'
+                grep -E "package:|sdkVersion:|targetSdkVersion:|native-code:|Verifies|Verified using" "$f" || head -n 30 "$f"
+                echo '```'
+              fi
+            done
+            if [ -f build/tests.log ]; then
+              echo "## Test summary"
+              echo '```'
+              grep -E "TEST SUMMARY|PASS|FAIL" build/tests.log | tail -n 30 || true
+              echo '```'
+            fi
+          } > build/build_report.md
+          cat build/build_report.md
+
+      - name: Upload ARMv7 debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyanmarOpenworld-Android-ARMv7-debug
+          path: export/MyanmarOpenworld-Android-ARMv7-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Universal debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyanmarOpenworld-Android-Universal-debug
+          path: export/MyanmarOpenworld-Android-debug.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload build report and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-report
+          path: build/
+          if-no-files-found: warn
+          retention-days: 30
