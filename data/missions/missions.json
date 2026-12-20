@@ -712,6 +712,483 @@
           "u_ba": 20
         }
       }
+    },
+    {
+      "id": "side_golden_harvest",
+      "category": "farming",
+      "region": "golden_fields",
+      "title": "Golden Harvest Order",
+      "title_my": "ရွှေရောင်ရိတ်သိမ်းမှာယူမှု",
+      "giver": "daw_hla",
+      "location": {
+        "x": -34,
+        "z": 18
+      },
+      "description": "Daw Hla has a standing order for fresh rice from the valley farms. Harvest six rice and deliver four to Mi Chan's food stall.",
+      "description_my": "ဒေါ်လှက ချိုင့်ဝှမ်းလယ်ကွင်းမှ ဆန်အသစ်များ မှာယူထားသည်။ ဆန်ခြောက်ခု ရိတ်သိမ်းပြီး လေးခုကို မီချမ်းသာ၏ ထမင်းဆိုင်သို့ ပို့ပါ။",
+      "prerequisites": [
+        "main_02_first_harvest"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "harvest_rice6",
+          "type": "harvest_crop",
+          "target": "rice",
+          "count": 6,
+          "description": "Harvest rice (0/6)"
+        },
+        {
+          "id": "deliver_rice",
+          "type": "deliver_item",
+          "target": "mi_chan",
+          "item": "rice",
+          "count": 4,
+          "description": "Deliver 4 rice to Mi Chan"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 250,
+        "items": [
+          {
+            "item": "rice_seed",
+            "count": 6
+          }
+        ],
+        "relationship": {
+          "daw_hla": 6,
+          "mi_chan": 6
+        }
+      }
+    },
+    {
+      "id": "side_river_fish_order",
+      "category": "fishing",
+      "region": "green_valley",
+      "title": "Catfish for the Kitchen",
+      "title_my": "မီးဖိုချောင်အတွက် ငါးခူ",
+      "giver": "maing_aye",
+      "location": {
+        "x": 22,
+        "z": -14
+      },
+      "description": "Maing Aye's customers love catfish curry. Catch two catfish at the river and deliver them to her shop.",
+      "description_my": "မအေး၏ ဖောက်သည်များက ငါးခူဟင်းကို နှစ်သက်ကြသည်။ မြစ်တွင် ငါးခူနှစ်ကောင် ဖမ်းပြီး သူမ၏ဆိုင်သို့ ပို့ပါ။",
+      "prerequisites": [
+        "main_03_river_feast"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "fishing_bait",
+          "count": 6
+        }
+      ],
+      "objectives": [
+        {
+          "id": "catch_catfish",
+          "type": "catch_fish",
+          "target": "catfish",
+          "count": 2,
+          "description": "Catch catfish (0/2)"
+        },
+        {
+          "id": "deliver_catfish",
+          "type": "deliver_item",
+          "target": "maing_aye",
+          "item": "catfish",
+          "count": 2,
+          "description": "Deliver 2 catfish to Maing Aye"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 220,
+        "items": [
+          {
+            "item": "rope",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "maing_aye": 8
+        }
+      }
+    },
+    {
+      "id": "side_highland_delivery",
+      "category": "delivery",
+      "region": "highland_frontier",
+      "title": "Highland Herbs Run",
+      "title_my": "တောင်ပေါ်ဆေးပို့ဆောင်မှု",
+      "giver": "sayar_gyi",
+      "location": {
+        "x": 140,
+        "z": 300
+      },
+      "description": "Sayar Gyi needs mountain herbs for the market. Travel to Htee Khaung Village in the Highland Frontier and gather wild herbs along the way.",
+      "description_my": "ဆရာကြီးက ဈေးအတွက် တောင်ပေါ်ဆေးပင်များ လိုသည်။ တောင်ပေါ်နယ်စပ်ရှိ ထီးခေါင်းကျေးရွာသို့ သွားပြီး လမ်းတွင် တောဆေးများ ရှာပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "water_bottle",
+          "count": 2
+        }
+      ],
+      "objectives": [
+        {
+          "id": "visit_highland",
+          "type": "visit_location",
+          "target": "highland_village",
+          "count": 1,
+          "description": "Reach Htee Khaung Village"
+        },
+        {
+          "id": "gather_herbs4",
+          "type": "collect_item",
+          "target": "herb",
+          "count": 4,
+          "description": "Gather wild herbs (0/4)"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_pass",
+          "type": "visit_location",
+          "target": "highland_pass",
+          "count": 1,
+          "description": "Optional: visit Windy Pass"
+        }
+      ],
+      "rewards": {
+        "money": 350,
+        "items": [
+          {
+            "item": "medicine",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "sayar_gyi": 8
+        }
+      }
+    },
+    {
+      "id": "side_jungle_survival",
+      "category": "survival",
+      "region": "deep_jungle",
+      "title": "Jungle Survival Test",
+      "title_my": "တောတွင်းရှင်သန်မှုစမ်းသပ်မှု",
+      "giver": "ko_zaw",
+      "location": {
+        "x": 330,
+        "z": -190
+      },
+      "description": "Guard Ko Zaw trains villagers for the jungle. Prove you can survive: place a campfire, craft medicine and observe a valley bird.",
+      "description_my": "အစောင့် ကိုဇော်က ရွာသူရွာသားများကို တောတွင်းအတွက် လေ့ကျင့်ပေးသည်။ မီးပုံထားခြင်း၊ ဆေးလုပ်ခြင်းနှင့် ငှက်လေ့လာခြင်းဖြင့် သင်၏စွမ်းရည်ကို သက်သေပြပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "campfire_kit",
+          "count": 1
+        }
+      ],
+      "objectives": [
+        {
+          "id": "place_fire",
+          "type": "place_building",
+          "target": "campfire_kit",
+          "count": 1,
+          "description": "Place a campfire"
+        },
+        {
+          "id": "craft_med",
+          "type": "craft_item",
+          "target": "medicine",
+          "count": 1,
+          "description": "Craft Herbal Medicine"
+        },
+        {
+          "id": "see_bird",
+          "type": "observe_animal",
+          "target": "bird",
+          "count": 1,
+          "description": "Observe a valley bird"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 260,
+        "items": [
+          {
+            "item": "torch",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "ko_zaw": 10
+        }
+      }
+    },
+    {
+      "id": "side_town_mechanic",
+      "category": "vehicle",
+      "region": "market_town",
+      "title": "Nyaung Market Mechanic",
+      "title_my": "ညောင်ဈေးစက်ပြင်",
+      "giver": "ko_min",
+      "location": {
+        "x": 140,
+        "z": 300
+      },
+      "description": "Ko Min needs a spare tire from Nyaung Market and wants you to test the pickup truck parked in town.",
+      "description_my": "ကိုမင်က ညောင်ဈေးမှ အပိုဂွမ်းဘီးတစ်လုံး လိုပြီး မြို့ရှိ ပစ်ကပ်ကားကို စမ်းမောင်းစေလိုသည်။",
+      "prerequisites": [
+        "main_05_engine_trouble"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "fuel_can",
+          "count": 1
+        }
+      ],
+      "objectives": [
+        {
+          "id": "get_tire",
+          "type": "collect_item",
+          "target": "tire",
+          "count": 1,
+          "description": "Obtain a spare tire"
+        },
+        {
+          "id": "drive_pickup",
+          "type": "enter_vehicle",
+          "target": "pickup",
+          "count": 1,
+          "description": "Enter the pickup truck in Market Town"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_garage",
+          "type": "visit_location",
+          "target": "town_garage",
+          "count": 1,
+          "description": "Optional: visit the Town Garage"
+        }
+      ],
+      "rewards": {
+        "money": 350,
+        "items": [
+          {
+            "item": "iron_scrap",
+            "count": 4
+          }
+        ],
+        "relationship": {
+          "ko_min": 10
+        }
+      }
+    },
+    {
+      "id": "side_market_trade_route",
+      "category": "trading",
+      "region": "market_town",
+      "title": "Market Trade Route",
+      "title_my": "ဈေးကုန်သွယ်လမ်းကြောင်း",
+      "giver": "sayar_gyi",
+      "location": {
+        "x": 140,
+        "z": 300
+      },
+      "description": "Sayar Gyi wants proof that you can run a trade route: sell five goods at any shop and earn 400 kyats in trade.",
+      "description_my": "ဆရာကြီးက ကုန်သွယ်လမ်းကြောင်း လည်ပတ်နိုင်ကြောင်း သက်သေပြစေလိုသည်။ မည်သည့်ဆိုင်တွင်မဆို ပစ္စည်းငါးမျိုး ရောင်းပြီး ကျပ် ၄၀၀ ရှာပါ။",
+      "prerequisites": [
+        "main_04_market_day"
+      ],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "bamboo",
+          "count": 4
+        },
+        {
+          "item": "rope",
+          "count": 1
+        }
+      ],
+      "objectives": [
+        {
+          "id": "sell_five",
+          "type": "sell_item",
+          "target": "any",
+          "count": 5,
+          "description": "Sell goods (0/5)"
+        },
+        {
+          "id": "earn_400",
+          "type": "earn_money",
+          "target": "money",
+          "count": 400,
+          "description": "Earn 400 kyats from trading"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 300,
+        "items": [
+          {
+            "item": "cloth",
+            "count": 3
+          }
+        ],
+        "relationship": {
+          "sayar_gyi": 10
+        }
+      }
+    },
+    {
+      "id": "side_village_trust",
+      "category": "relationship",
+      "region": "green_valley",
+      "title": "Heart of the Village",
+      "title_my": "ရွာ၏နှလုံးသား",
+      "giver": "u_ba",
+      "location": {
+        "x": 0,
+        "z": 0
+      },
+      "description": "Elder U Ba believes a village is built on trust. Introduce yourself to Daw Hla, U Thura, Maing Aye and Shin Maung.",
+      "description_my": "ရွာသူကြီး ဦးဘက ရွာကို ယုံကြည်မှုဖြင့် တည်ဆောက်သည်ဟု ယုံကြည်သည်။ ဒေါ်လှ၊ ဦးသူရ၊ မအေးနှင့် ရှင်မောင်တို့နှင့် မိတ်ဆက်ပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [],
+      "objectives": [
+        {
+          "id": "talk_hla",
+          "type": "talk_npc",
+          "target": "daw_hla",
+          "count": 1,
+          "description": "Speak with Daw Hla"
+        },
+        {
+          "id": "talk_thura",
+          "type": "talk_npc",
+          "target": "u_thura",
+          "count": 1,
+          "description": "Speak with U Thura"
+        },
+        {
+          "id": "talk_aye",
+          "type": "talk_npc",
+          "target": "maing_aye",
+          "count": 1,
+          "description": "Speak with Maing Aye"
+        },
+        {
+          "id": "talk_maung",
+          "type": "talk_npc",
+          "target": "shin_maung",
+          "count": 1,
+          "description": "Speak with Shin Maung"
+        }
+      ],
+      "optional_objectives": [
+        {
+          "id": "opt_zaw",
+          "type": "talk_npc",
+          "target": "ko_zaw",
+          "count": 1,
+          "description": "Optional: speak with Guard Ko Zaw"
+        }
+      ],
+      "rewards": {
+        "money": 120,
+        "items": [
+          {
+            "item": "rice_ball",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "u_ba": 10
+        }
+      }
+    },
+    {
+      "id": "side_lake_camp",
+      "category": "exploration",
+      "region": "river_lands",
+      "title": "Inle Lake Lookout",
+      "title_my": "အင်းလေးကန်ရှုခင်း",
+      "giver": "nang_kham",
+      "location": {
+        "x": -320,
+        "z": 170
+      },
+      "description": "Nang Kham is charting the lake route. Visit the Fishing Camp and Inle Lake, then catch a carp to complete the survey.",
+      "description_my": "နန်းခမ်းက ကန်ရေလမ်းကြောင်းကို မြေပုံဆွဲနေသည်။ ငါးဖမ်းစခန်းနှင့် အင်းလေးကန်သို့ သွားပြီး ငါးကြင်းတစ်ကောင် ဖမ်းကာ စစ်တမ်းကို ပြီးမြောက်ပါ။",
+      "prerequisites": [],
+      "hidden": false,
+      "repeatable": false,
+      "start_items": [
+        {
+          "item": "fishing_rod",
+          "count": 1
+        },
+        {
+          "item": "fishing_bait",
+          "count": 5
+        }
+      ],
+      "objectives": [
+        {
+          "id": "visit_camp",
+          "type": "visit_location",
+          "target": "fishing_camp",
+          "count": 1,
+          "description": "Visit the Fishing Camp"
+        },
+        {
+          "id": "visit_lake",
+          "type": "visit_location",
+          "target": "inle_lake",
+          "count": 1,
+          "description": "Visit Inle Lake"
+        },
+        {
+          "id": "catch_carp",
+          "type": "catch_fish",
+          "target": "carp",
+          "count": 1,
+          "description": "Catch a carp"
+        }
+      ],
+      "optional_objectives": [],
+      "rewards": {
+        "money": 320,
+        "items": [
+          {
+            "item": "cooked_fish",
+            "count": 2
+          }
+        ],
+        "relationship": {
+          "nang_kham": 10
+        }
+      }
     }
   ]
 }

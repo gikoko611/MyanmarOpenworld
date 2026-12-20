@@ -9,9 +9,9 @@
 ## Content / Polish
 - Visuals are intentionally simple procedural primitives (no imported 3D models or textures yet) to keep the repository small and the prototype runnable on low-end hardware.
 - Burmese (`*_my`) text is stored in data files, but no Myanmar font is bundled; the UI currently displays English to avoid tofu boxes. Next step: bundle a licensed Myanmar font (e.g. Noto Sans Myanmar) and add a language toggle.
-- Story currently has 6 main missions, 5 side missions and 1 hidden endgame mission (12 total). The mission framework supports 500+ but content expansion is ongoing.
+- Story currently has 20 missions (6 main-chain, 13 side/regional including farming, fishing, trading, vehicle, survival, relationship, delivery, exploration, and 1 hidden endgame). The mission framework supports 500+ but content expansion is ongoing.
 - Regional landmarks outside Green Valley are simple clusters, not full handcrafted settlements yet.
-- NPC-to-NPC and animal sound effects data exist (`sound` field) but only vehicle engine audio is wired up; pickup/UI sound files exist in `assets/audio` but are not yet triggered by events.
+- Animal sound data exists (`sound` field) but animal audio is not wired up yet; vehicle engine loop and pickup chime are wired; UI click sound exists but is not triggered yet.
 - Storage chest UI is a placeholder message; shelter rest, campfire cooking station and building placement work.
 - Combat/attack is not implemented; the Action button is used for fishing/gathering/emote, which matches the non-combat mission design.
 - Fishing is a simple timed catch (1.8 s) with a weighted fish table, not a full minigame.

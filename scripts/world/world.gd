@@ -15,6 +15,7 @@ var sky_mat: ProceduralSkyMaterial = null
 var sun: DirectionalLight3D = null
 var water_mesh: MeshInstance3D = null
 var rain_particles: CPUParticles3D = null
+var _pickup_player: AudioStreamPlayer = null
 
 var npcs: Dictionary = {}         # npc_id -> NPC
 var animals: Array = []
@@ -65,6 +66,11 @@ func setup(player_ref: Player) -> void:
 	_spawn_vehicles()
 	_rebuild_buildings()
 	_build_rain()
+	if ResourceLoader.exists("res://assets/audio/pickup.wav"):
+		_pickup_player = AudioStreamPlayer.new()
+		_pickup_player.stream = load("res://assets/audio/pickup.wav")
+		_pickup_player.volume_db = -6.0
+		add_child(_pickup_player)
 
 	Events.building_placed.connect(_on_building_placed)
 	Events.game_loaded.connect(on_game_loaded)
@@ -921,6 +927,8 @@ func _collect_pickup(index: int) -> void:
 	p["available"] = false
 	p["node"].visible = false
 	p["respawn"] = -1.0 if bool(p["unique"]) else 150.0
+	if _pickup_player != null:
+		_pickup_player.play()
 	Events.notify.emit("Collected " + DataDB.get_item_name(item_id))
 
 

@@ -48,6 +48,7 @@ Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device ve
 
 ## Phase 6 — Story and Content 🟡 (first pass)
 - ✅ Main story chain (Homecoming → First Harvest → River Feast → Market Day → Engine Trouble → Trail of Gold)
+- ✅ Regional/side content batch 2: Golden Harvest Order, Catfish for the Kitchen, Highland Herbs Run, Jungle Survival Test, Nyaung Market Mechanic, Market Trade Route, Heart of the Village, Inle Lake Lookout (20 missions total, 12 categories)
 - ✅ Side missions (lost goat, herbal remedy, wild observer, riverside camp, misty path)
 - ✅ Hidden endgame mission (Golden Trail's End)
 - ✅ Regional storyline seeds + original Burmese/English text stored in data
@@ -73,7 +74,7 @@ Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device ve
 - ⬜ Localization pipeline (English + Burmese)
 
 ## Phase 10 — Release 🟡
-- ✅ Release workflow with optional GitHub Secrets signing
+- ✅ Release workflow with optional GitHub Secrets signing — first pre-release `v0.1.0` published (debug-signed preview APK)
 - ✅ Release notes and installation instructions in workflow body
 - ✅ Versioned save format + version in project.godot/export presets
 - ⬜ Tagged v1.0 release after device testing and content completion

@@ -18,11 +18,13 @@ An original, offline open-world survival and life-simulation RPG inspired by Mya
 - **Wildlife**: 13 animal species (domestic + wild) with habitats, wandering, grazing, fleeing, day/night activity and observation missions.
 - **Vehicles**: 8 vehicle types (bicycle, motorcycle, car, pickup, jeep, tractor, truck, river boat) with enter/exit, steering, acceleration, braking, fuel, damage, ownership and engine audio.
 - **Gameplay systems**: inventory with stacking, item pickups, shops/economy with dynamic stock, crafting, building placement, farming (till/plant/water/grow/harvest), fishing, cooking, resting at shelters.
-- **Missions**: 12 complete data-driven missions across 11 categories (main story, farming, fishing, trading, vehicle, exploration, village, survival, wildlife, delivery, hidden). The engine supports hundreds more missions with no code changes.
+- **Missions**: 20 complete data-driven missions across 12 categories (main story, farming, fishing, trading, vehicle, exploration, village, survival, wildlife, delivery, relationship, hidden), including main story chain, regional tasks and a hidden endgame mission. The engine supports hundreds more missions with no code changes.
 - **World systems**: day/night cycle, weather (sunny/cloudy/rain/heavy rain/fog/storm), minimap, world map with discovery + waypoints, region discovery, mission tracker.
 - **Offline saves**: 3 slots, atomic versioned writes, backup recovery from corrupted saves, autosave.
 - **UI**: MIDNIGHT GOLD / LUXURY GOLD CYBER theme, main menu, dialogue, shop, inventory, crafting, map, pause.
 - **CI/CD**: all build tools run on GitHub Actions runners — Godot, export templates, JDK 17, Android SDK, build-tools — producing downloadable APK artifacts. Nothing needs to be installed on the phone.
+
+First preview release: **https://github.com/gikoko611/MyanmarOpenworld/releases/tag/v0.1.0** (debug-signed preview APK, ARMv7 verified).
 
 See `docs/PROJECT_STATUS.md` for live status and known blockers.
 

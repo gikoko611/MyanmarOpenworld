@@ -25,7 +25,8 @@ func _ready() -> void:
 		"test_world_regions_and_chunks",
 		"test_npc_activation",
 		"test_vehicle_interactions",
-		"test_mission_content_requirements"
+		"test_mission_content_requirements",
+		"test_earn_money_objective"
 	]
 	for t in tests:
 		var fail_before: int = failed
@@ -349,3 +350,19 @@ func test_mission_content_requirements() -> void:
 			check(int(obj.get("count", 1)) >= 1, "Objective has positive count in " + mid)
 	check(categories.size() >= 4, "Missions span multiple categories")
 	check(DataDB.mission_list.size() >= 5, "Five complete playable missions present")
+
+
+func test_earn_money_objective() -> void:
+	GameState.reset_new_game()
+	GameState.missions.completed.append("main_04_market_day")
+	check(GameState.missions.start_mission("side_market_trade_route"), "Accept Market Trade Route mission")
+	check(GameState.missions.active.has("side_market_trade_route"), "Trade mission is active")
+	GameState.add_money(400, true)
+	var earn_state: Dictionary = GameState.missions.get_objective_state("side_market_trade_route", "earn_400")
+	check(bool(earn_state.get("done", false)), "Earn money objective completes at 400 earned")
+	check(not GameState.missions.completed.has("side_market_trade_route"), "Mission waits for sell objective")
+	GameState.add_item("rice", 5)
+	for i in range(5):
+		Economy.sell("aye_general", "rice", 1)
+	check(GameState.missions.completed.has("side_market_trade_route"), "Trade mission completes after selling 5 goods")
+	check(DataDB.mission_list.size() == 20, "Twenty missions available (got " + str(DataDB.mission_list.size()) + ")")

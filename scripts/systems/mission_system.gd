@@ -28,6 +28,7 @@ func setup() -> void:
 	Events.vehicle_entered.connect(_on_vehicle_entered)
 	Events.animal_observed.connect(_on_animal_observed)
 	Events.building_placed.connect(_on_building_placed)
+	Events.money_earned.connect(_on_money_earned)
 
 
 func reset() -> void:
@@ -96,7 +97,7 @@ func refresh_inventory_objectives() -> void:
 		_check_completion(mission_id, true)
 
 
-func _bump(mission_id: String, otype: String, target: String, amount: int = 1, optional: bool = false) -> void:
+func _bump(mission_id: String, otype: String, target: String, amount: int = 1, optional: bool = false, alt_target: String = "") -> void:
 	if not active.has(mission_id):
 		return
 	var m: Dictionary = DataDB.get_mission(mission_id)
@@ -108,7 +109,7 @@ func _bump(mission_id: String, otype: String, target: String, amount: int = 1, o
 		if str(obj.get("type", "")) != otype:
 			continue
 		var obj_target: String = str(obj.get("target", "any"))
-		if obj_target != "any" and obj_target != target:
+		if obj_target != "any" and obj_target != target and (alt_target == "" or obj_target != alt_target):
 			continue
 		var oid: String = str(obj.get("id", ""))
 		var need: int = int(obj.get("count", 1))
@@ -124,9 +125,9 @@ func _bump(mission_id: String, otype: String, target: String, amount: int = 1, o
 		_check_completion(mission_id)
 
 
-func _bump_all(otype: String, target: String, amount: int = 1) -> void:
+func _bump_all(otype: String, target: String, amount: int = 1, alt_target: String = "") -> void:
 	for mission_id in active.keys():
-		_bump(mission_id, otype, target, amount, false)
+		_bump(str(mission_id), otype, target, amount, false, alt_target)
 
 
 func _on_item_added(_item_id: String, _count: int) -> void:
@@ -179,9 +180,7 @@ func _on_location_visited(location_id: String) -> void:
 
 
 func _on_fish_caught(fish_id: String) -> void:
-	for mission_id in active.keys():
-		_bump(mission_id, "catch_fish", fish_id, 1, false)
-		_bump(mission_id, "catch_fish", "any", 1, false)
+	_bump_all("catch_fish", fish_id, 1)
 
 
 func _on_crop_planted(crop_id: String) -> void:
@@ -201,32 +200,29 @@ func _on_item_crafted(item_id: String) -> void:
 
 
 func _on_item_sold(item_id: String, count: int) -> void:
-	for mission_id in active.keys():
-		_bump(mission_id, "sell_item", item_id, count, false)
-		_bump(mission_id, "sell_item", "any", count, false)
+	_bump_all("sell_item", item_id, count)
 
 
 func _on_item_bought(item_id: String, count: int) -> void:
-	for mission_id in active.keys():
-		_bump(mission_id, "buy_item", item_id, count, false)
-		_bump(mission_id, "buy_item", "any", count, false)
+	_bump_all("buy_item", item_id, count)
 
 
 func _on_vehicle_entered(vehicle_id: String, category: String) -> void:
-	for mission_id in active.keys():
-		_bump(mission_id, "enter_vehicle", vehicle_id, 1, false)
-		_bump(mission_id, "enter_vehicle", category, 1, false)
-		_bump(mission_id, "enter_vehicle", "any", 1, false)
+	_bump_all("enter_vehicle", vehicle_id, 1, category)
 
 
 func _on_animal_observed(animal_id: String) -> void:
 	_bump_all("observe_animal", animal_id, 1)
 
 
+func _on_money_earned(amount: int) -> void:
+	if amount <= 0:
+		return
+	_bump_all("earn_money", "money", amount)
+
+
 func _on_building_placed(item_id: String) -> void:
-	for mission_id in active.keys():
-		_bump(mission_id, "place_building", item_id, 1, false)
-		_bump(mission_id, "place_building", "any", 1, false)
+	_bump_all("place_building", item_id, 1)
 
 
 func _check_completion(mission_id: String, silent: bool = false) -> void:
