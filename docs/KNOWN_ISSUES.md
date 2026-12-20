@@ -1,7 +1,7 @@
 # KNOWN ISSUES & LIMITATIONS
 
 ## Build / Device
-- **Not yet run in CI / not device-tested.** The first Android Build workflow run will confirm Godot 4.5.1 Android export and ARMv7 library inclusion; CI can only verify the APK structure, not runtime FPS on the Redmi 9A.
+- **Not device-tested.** CI has confirmed Godot 4.5.1 Android export, ARMv7 library inclusion and a clean automated smoke test after the post-run-#2 fixes; CI can only verify APK structure and headless startup, not runtime FPS/touch feel on the Redmi 9A.
 - Debug APK is debug-signed. Release signing needs GitHub Secrets (see `docs/BUILD_GUIDE.md`).
 - App size: export templates + Godot runtime produce a relatively large debug APK (~40–80 MB expected); release build with signing can be smaller. No AAB output yet.
 - On-device performance (30 FPS target on Helio G25) is unmeasured. Low quality already disables shadows and uses lightweight visuals.

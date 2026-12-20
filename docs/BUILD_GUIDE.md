@@ -13,10 +13,10 @@
 
 ## Toolchain Versions (pinned)
 - **Godot:** `4.5.1-stable` (Linux x86_64 editor + matching `Godot_v4.5.1-stable_export_templates.tpz`)
-- **JDK:** Temurin 17 (`actions/setup-java@v4`)
-- **Android SDK:** `android-actions/setup-android@v3`, packages `platform-tools`, `platforms;android-34`, `build-tools;34.0.0`
+- **JDK:** Temurin 17 (`actions/setup-java@v5`)
+- **Android SDK:** official command-line tools `11076708` downloaded from `dl.google.com`, `sdkmanager` installs `platform-tools`, `platforms;android-34`, `build-tools;34.0.0` (cached under `~/android-sdk`)
 - **Runner:** `ubuntu-22.04`
-- **Actions:** `actions/checkout@v4`, `actions/setup-python@v5`, `actions/setup-java@v4`, `actions/cache@v4`, `actions/upload-artifact@v4`, `softprops/action-gh-release@v2`
+- **Actions:** `actions/checkout@v4`, `actions/setup-python@v5`, `actions/setup-java@v5`, `actions/cache@v4`, `actions/upload-artifact@v4`, `softprops/action-gh-release@v2`
 
 ## Why Godot 4.5.1?
 - Godot 4.5.x official Android export templates include the **arm32 / armeabi-v7a** native library, which the Redmi 9A (Android 10, 32-bit userspace) requires.

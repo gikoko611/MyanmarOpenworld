@@ -69,11 +69,13 @@ jobs:
         run: |
           set -o pipefail
           timeout 300 "$GODOT_BIN" --headless --path . res://tests/run_tests.tscn 2>&1 | tee build/tests.log
+          if grep -qE "SCRIPT ERROR|ERROR:" build/tests.log; then echo "Runtime errors detected in test log" >&2; exit 1; fi
 
       - name: Smoke test main scene
         run: |
           set -o pipefail
           timeout 180 "$GODOT_BIN" --headless --path . --quit-after 90 -- --smoke 2>&1 | tee build/smoke.log
+          if grep -qE "SCRIPT ERROR|ERROR:" build/smoke.log; then echo "Runtime errors detected in smoke log" >&2; exit 1; fi
 
       - name: Write validation report
         if: always()

@@ -164,7 +164,6 @@ func _ready() -> void:
 	btn_crouch.offset_top = -304
 	btn_crouch.offset_right = 134
 	btn_crouch.offset_bottom = -260
-	add_child(btn_crouch)
 	btn_crouch.pressed.connect(_on_crouch)
 
 	# Top-right utility buttons.

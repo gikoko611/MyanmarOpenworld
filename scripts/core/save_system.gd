@@ -81,7 +81,10 @@ static func _read_json(path: String) -> Dictionary:
 	file.close()
 	if text.strip_edges() == "":
 		return {}
-	var parsed: Variant = JSON.parse_string(text)
+	var json: JSON = JSON.new()
+	if json.parse(text) != OK:
+		return {}
+	var parsed: Variant = json.data
 	if parsed is Dictionary:
 		return parsed
 	return {}

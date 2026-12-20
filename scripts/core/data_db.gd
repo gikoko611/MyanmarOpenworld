@@ -106,11 +106,11 @@ func _load_json(path: String) -> Variant:
 		load_errors.append("Missing data file: " + path)
 		return null
 	var text: String = FileAccess.get_file_as_string(path)
-	var parsed: Variant = JSON.parse_string(text)
-	if parsed == null:
+	var json: JSON = JSON.new()
+	if json.parse(text) != OK:
 		load_errors.append("Invalid JSON: " + path)
 		return null
-	return parsed
+	return json.data
 
 
 func get_item(id: String) -> Dictionary:

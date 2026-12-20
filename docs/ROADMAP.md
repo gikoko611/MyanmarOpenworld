@@ -2,16 +2,16 @@
 
 Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device verification · ⬜ planned
 
-## Phase 1 — Project Foundation 🟡
+## Phase 1 — Project Foundation ✅
 - ✅ Repository audit (empty repo, created from scratch)
 - ✅ Godot 4.5.1 project, main scene, autoloads
 - ✅ Player controller + third-person camera
 - ✅ Touch controls
 - ✅ Basic terrain + world height system
 - ✅ Android CI/CD workflows
-- 🟡 First APK build (pending first GitHub Actions run)
+- ✅ First APK build (Android Build run #2: ARMv7 + Universal debug APKs built, verified and uploaded)
 
-## Phase 2 — First Playable World 🟡
+## Phase 2 — First Playable World ✅ (CI-verified prototype; content polish ongoing)
 - ✅ Green Valley region data + flattened village pad
 - ✅ Village houses, market stalls, dock, totem
 - ✅ River channel + lake + water plane
@@ -20,7 +20,7 @@ Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device ve
 - ✅ NPCs with schedules + 1+ animal ecosystem (13 species)
 - ✅ Basic crafting (16 recipes)
 
-## Phase 3 — Gameplay Core 🟡
+## Phase 3 — Gameplay Core ✅ (CI-verified)
 - ✅ Inventory with stacking
 - ✅ Item pickup
 - ✅ Dialogue UI + quest accept
@@ -80,8 +80,6 @@ Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device ve
 - ⬜ Optional AAB export
 
 ## Immediate Next Steps
-1. Confirm CI passes (`Validate Project`, then `Android Build`).
-2. Fix any issues reported by GitHub Actions logs.
-3. Update `docs/TEST_REPORT.md` with actual CI results and artifact links.
-4. Run `Android Release` (workflow_dispatch) to create the first GitHub Release with APK.
-5. Continue content: Burmese font + language switch, more missions, regional storylines, device tuning.
+1. Confirm the follow-up fix commit passes both workflows with clean smoke/test logs.
+2. Run `Android Release` (workflow_dispatch) to create the first GitHub Release with APK.
+3. Continue content: Burmese font + language switch, more missions, regional storylines, device tuning.

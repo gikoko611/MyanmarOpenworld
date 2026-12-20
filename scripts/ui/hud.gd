@@ -182,12 +182,12 @@ func _refresh_stats() -> void:
 		bar.value = float(GameState.stats.get(key, 0.0))
 
 
-func _refresh_money() -> void:
+func _refresh_money(_amount: int = 0) -> void:
 	if money_label != null:
 		money_label.text = "$" + str(GameState.money)
 
 
-func _refresh_tracker() -> void:
+func _refresh_tracker(_mission_id: String = "") -> void:
 	if tracker_label == null:
 		return
 	var ids: Array = GameState.missions.active.keys()

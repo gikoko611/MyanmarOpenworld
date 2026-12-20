@@ -1,9 +1,9 @@
 # PROJECT STATUS — MYANMAR OPEN WORLD: THE LAST FRONTIER
 
-_Last updated: initial implementation commit (see git log for exact SHA)._
+_Last updated: after CI run #2 fixes (commit with HUD signal fix + smoke error gating)._
 
 ## Current Phase
-- **Phase 1 (Foundation) — implemented, awaiting first CI verification.**
+- **Phase 1 (Foundation) — implemented and CI-verified (Godot 4.5.1 import, 236/236 automated checks, headless smoke test, ARMv7 debug APK built and validated).**
 - **Phase 2 (First Playable World) — implemented in code (Green Valley village, houses, market, road/dock, river, fields, player interaction, NPCs, animals, basic crafting).**
 - **Phase 3 (Gameplay Core) — implemented (inventory, pickup, dialogue, mission system, economy/shops, save/load, farming, fishing).**
 - **Phase 4 (World Systems) — implemented (8 regions, chunk streaming, world map, weather, day/night, wildlife, NPC schedules).**
@@ -32,17 +32,25 @@ _Last updated: initial implementation commit (see git log for exact SHA)._
 - Physical Redmi 9A device testing has NOT been done (CI verifies architecture and package metadata only).
 
 ## Next Implementation Task
-1. Verify the first Android Build run succeeds; fix any GDScript parse/runtime or export issues from logs.
-2. Then: expand mission content batches toward 500+ missions, add Burmese font (Noto Sans Myanmar) for localization, add low-end profiling/quality presets, add more interactive dialogue and story chapters across regions.
+1. Re-run Validate Project + Android Build on the follow-up fix commit and confirm zero errors in smoke log.
+2. Run the Android Release workflow to publish the first GitHub Release with the APK.
+3. Then: expand mission content batches toward 500+ missions, add Burmese font (Noto Sans Myanmar) for localization, on-device performance tuning, more regional story content.
 
 ## Latest Commit
 - See `git log -1` (initial foundation + playable prototype commit).
 
 ## Latest Build Result
-- **Pending** — first Android Build workflow run not yet completed.
+- **Android Build run #2 — SUCCESS.**
+  - `MyanmarOpenworld-Android-ARMv7-debug.apk` (31,890,947 bytes, sha256 d83de57a…e72cff) — contains `lib/armeabi-v7a/libgodot_android.so`; package `com.gikoko.myanmaropenworld` v0.1.0, minSdk 24, targetSdk 35; `apksigner verify` passed.
+  - `MyanmarOpenworld-Android-debug.apk` (universal ARMv7+ARM64, 57,056,926 bytes) also built.
+  - Artifacts uploaded: `MyanmarOpenworld-Android-ARMv7-debug`, `MyanmarOpenworld-Android-Universal-debug`, `android-build-report`.
+- Follow-up fix commit after run #2: removed duplicate `add_child` on Crouch button, fixed HUD signal callback signatures (`_refresh_money`, `_refresh_tracker`), and made CI fail on any `SCRIPT ERROR`/`ERROR:` in smoke/test logs. Pending verification run #3.
 
 ## Latest Test Result
-- **Pending in CI** — `tools/validate_data.py` passes locally (0 errors, 0 warnings); Godot headless tests to be run by GitHub Actions.
+- **Validate Project run #2 — SUCCESS.**
+- **Android Build run #2 tests — SUCCESS: 236 passed, 0 failed.**
+- Data validation: 12 missions / 11 categories, 39 items, 16 recipes, 10 NPCs, 13 animals, 8 vehicles, 8 regions, 22 locations; 0 errors, 0 warnings.
+- Headless smoke test exposed two non-fatal runtime errors (now fixed in the follow-up commit; run #3 will verify a clean log).
 
 ## Known Blockers
 - No local Godot binary on the user's phone (by design); all validation feedback comes from GitHub Actions logs.
