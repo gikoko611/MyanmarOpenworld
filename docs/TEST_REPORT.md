@@ -45,7 +45,8 @@ Runs without Godot. Checks JSON validity, required files/fields, duplicate IDs (
 - **APK ARMv7 architecture verification:** PASS (run #2) — `lib/armeabi-v7a/libgodot_android.so` present, `native-code: 'armeabi-v7a'`.
 - **Clean-log re-verification after HUD/smoke fixes:** PASS (run #3).
 - **Android Release workflow:** PASS (run #1) — GitHub Release `v0.1.0` published with `MyanmarOpenworld-Android-release-preview-debug.apk` (debug-signed preview; ARMv7 native code verified).
-- **Run #4 (20 missions / earn_money test):** PASS — 302 checks, clean logs.
+- **Run #4/#5 (20 missions / earn_money test):** PASS — 302 checks, 0 failed, clean logs.
+- **Android Release workflow run #2:** PASS — GitHub Release `v0.1.1` published with ARMv7 preview APK (debug-signed).
 - **Physical device testing (Redmi 9A):** NOT performed. Do not treat CI architecture checks as a substitute for device testing.
 
 _Update this file after every CI run with the commit SHA, run URL, pass/fail counts and artifact names._

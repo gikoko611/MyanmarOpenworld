@@ -32,9 +32,12 @@ _Last updated: after CI run #4 (content batch 2 verified: 20 missions, 302 check
 - APK ARMv7 native library verification depends on the CI check step.
 - Physical Redmi 9A device testing has NOT been done (CI verifies architecture and package metadata only).
 
+- **GitHub Release v0.1.1 (pre-release) — PUBLISHED** via Android Release workflow run #2: https://github.com/gikoko611/MyanmarOpenworld/releases/tag/v0.1.1
+  - Asset: `MyanmarOpenworld-Android-release-preview-debug.apk` (31,895,043 bytes), debug-signed preview (no signing secrets configured), contains `lib/armeabi-v7a/libgodot_android.so`.
+- **Validate Project run #5 and Android Build run #5 — SUCCESS** (docs-only commit `cee2795`).
+
 ## Next Implementation Task
-1. Publish release v0.1.1 with the 20-mission content batch.
-2. Continue content batches (more regional missions, NPCs, crops, buildings, story chapters); add bundled Myanmar font + language toggle.
+1. Continue content batches (more regional missions, NPCs, crops, buildings, story chapters); add bundled Myanmar font + language toggle.
 3. On-device testing on Redmi 9A and performance tuning; configure release signing secrets for signed release APK.
 
 ## Latest Commit
