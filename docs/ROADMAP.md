@@ -24,7 +24,7 @@ Status legend: ✅ implemented in code · 🟡 implemented, pending CI/device ve
 - ✅ Inventory with stacking
 - ✅ Item pickup
 - ✅ Dialogue UI + quest accept
-- ✅ Mission system + 12 missions
+- ✅ Mission system + 20 missions (12 categories)
 - ✅ Economy + shops
 - ✅ Save/load with backup recovery
 - ✅ Farming

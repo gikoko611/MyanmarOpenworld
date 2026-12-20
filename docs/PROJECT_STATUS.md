@@ -1,6 +1,6 @@
 # PROJECT STATUS — MYANMAR OPEN WORLD: THE LAST FRONTIER
 
-_Last updated: after CI runs #2/#3, GitHub Release v0.1.0, and content batch #2 (20 missions)._
+_Last updated: after CI run #4 (content batch 2 verified: 20 missions, 302 checks), GitHub Release v0.1.0 published._
 
 ## Current Phase
 - **Phase 1 (Foundation) — implemented and CI-verified (Godot 4.5.1 import, 236/236 automated checks, headless smoke test, ARMv7 debug APK built and validated).**
@@ -33,7 +33,7 @@ _Last updated: after CI runs #2/#3, GitHub Release v0.1.0, and content batch #2 
 - Physical Redmi 9A device testing has NOT been done (CI verifies architecture and package metadata only).
 
 ## Next Implementation Task
-1. Confirm run #4 passes with the 20-mission content batch and earn_money objective test.
+1. Publish release v0.1.1 with the 20-mission content batch.
 2. Continue content batches (more regional missions, NPCs, crops, buildings, story chapters); add bundled Myanmar font + language toggle.
 3. On-device testing on Redmi 9A and performance tuning; configure release signing secrets for signed release APK.
 
@@ -49,12 +49,12 @@ _Last updated: after CI runs #2/#3, GitHub Release v0.1.0, and content batch #2 
 - **GitHub Release v0.1.0 (pre-release) — PUBLISHED** via Android Release workflow run #1: https://github.com/gikoko611/MyanmarOpenworld/releases/tag/v0.1.0
   - Asset: `MyanmarOpenworld-Android-release-preview-debug.apk` (31,890,947 bytes, sha256 8f37465a…cae2), debug-signed preview because release signing secrets are not configured.
   - `native-code: 'armeabi-v7a'`, package `com.gikoko.myanmaropenworld` v0.1.0, minSdk 24, targetSdk 35.
-- Post-release content batch (20 missions, earn_money objective fix, pickup audio) pushed — CI verification run #4 pending.
+- **Run #4 (commit b94f58e) — SUCCESS:** 302 checks passed, 0 failed; import/test/smoke/export logs clean; 20 missions across 12 categories; ARMv7 + Universal debug APKs rebuilt and uploaded.
 
 ## Latest Test Result
-- **Validate Project run #3 — SUCCESS.**
-- **Android Build run #3 — SUCCESS: 236 passed, 0 failed, clean logs.**
-- Latest content batch adds test #15 (earn-money / trade mission) — expected 240+ checks; pending run #4.
+- **Validate Project run #4 — SUCCESS.**
+- **Android Build run #4 — SUCCESS: 302 passed, 0 failed, 15 test groups PASS, clean logs.**
+- Data validation: 20 missions (12 categories), 39 items, 16 recipes, 10 NPCs, 13 animals, 8 vehicles, 8 regions, 22 locations; 0 warnings, 0 errors.
 - Data validation: 12 missions / 11 categories, 39 items, 16 recipes, 10 NPCs, 13 animals, 8 vehicles, 8 regions, 22 locations; 0 errors, 0 warnings.
 - Headless smoke test exposed two non-fatal runtime errors (now fixed in the follow-up commit; run #3 will verify a clean log).
 

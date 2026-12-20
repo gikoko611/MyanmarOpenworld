@@ -29,10 +29,9 @@ Exit code 0 = all checks passed. The runner prints `PASS`/`FAIL` per test and a 
 ## Data Validation (`tools/validate_data.py`)
 Runs without Godot. Checks JSON validity, required files/fields, duplicate IDs (items, recipes, missions, NPCs, animals, vehicles, regions, locations), unknown references (mission objectives, givers, prerequisites, rewards, shops, recipe inputs/outputs, animal habitats, NPC quests), mission content requirements and required locations.
 
-**Latest verified CI result (Android Build run #3, commit ee8553f):**
-- 236 checks passed, 0 failed (all 14 test groups PASS); import/test/smoke/export logs clean (no ERROR lines).
-- Data validation at that commit: 12 missions (11 categories), 39 items, 16 recipes, 10 NPCs, 13 animals, 8 vehicles, 8 regions, 22 locations; 0 warnings, 0 errors.
-- Post-release content batch (pending run #4): missions expanded to 20 across 12 categories; Test #15 added; validator passes locally with 0 errors/0 warnings.
+**Latest verified CI result (Android Build run #4, commit b94f58e):**
+- **302 checks passed, 0 failed (all 15 test groups PASS)**; import/test/smoke/export logs clean (no ERROR/SCRIPT ERROR lines).
+- Data validation: 20 missions (12 categories), 39 items, 16 recipes, 10 NPCs, 13 animals, 8 vehicles, 8 regions, 22 locations; 0 warnings, 0 errors.
 - Import log: no errors. Export log: no errors.
 - APK verification: ARMv7 APK 31,890,947 bytes; `lib/armeabi-v7a/libgodot_android.so` present; `native-code: 'armeabi-v7a'`; package `com.gikoko.myanmaropenworld` versionName 0.1.0, sdkVersion 24, targetSdkVersion 35; `apksigner verify` passed.
 - Headless smoke test run #2 exposed 2 runtime errors (duplicate add_child on Crouch button; HUD signal callback arg mismatch). Both were fixed after run #2, and the workflows now fail if `SCRIPT ERROR` or `ERROR:` appears in smoke/test logs. Re-verification pending in run #3.
@@ -46,7 +45,7 @@ Runs without Godot. Checks JSON validity, required files/fields, duplicate IDs (
 - **APK ARMv7 architecture verification:** PASS (run #2) — `lib/armeabi-v7a/libgodot_android.so` present, `native-code: 'armeabi-v7a'`.
 - **Clean-log re-verification after HUD/smoke fixes:** PASS (run #3).
 - **Android Release workflow:** PASS (run #1) — GitHub Release `v0.1.0` published with `MyanmarOpenworld-Android-release-preview-debug.apk` (debug-signed preview; ARMv7 native code verified).
-- **Run #4 (20 missions / earn_money test):** pending.
+- **Run #4 (20 missions / earn_money test):** PASS — 302 checks, clean logs.
 - **Physical device testing (Redmi 9A):** NOT performed. Do not treat CI architecture checks as a substitute for device testing.
 
 _Update this file after every CI run with the commit SHA, run URL, pass/fail counts and artifact names._
